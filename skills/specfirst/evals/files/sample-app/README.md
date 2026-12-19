@@ -47,3 +47,15 @@ npm run typecheck
 - Account linking is not implemented.
 - Two-factor authentication is not implemented.
 - Team invitations are not implemented.
+
+## Settings API contract
+
+The settings API must always return a complete preferences object.
+
+When the settings provider returns `null` because no preferences are available, the application must use `DEFAULT_PREFERENCES`:
+
+- `theme`: `"system"`
+- `emailNotifications`: `true`
+
+The API must not fail or return null preferences in this situation.
+
