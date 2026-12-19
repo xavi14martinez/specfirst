@@ -1,235 +1,234 @@
-
 # Delivery Reporting
 
-Detailed instructions for communicating implementation progress, phase completion, and final delivery.
+Instructions for reporting implementation progress, phase completion, verification results, and final delivery.
 
 ## Contents
 
 - [1. Reporting principles](#1-reporting-principles)
-- [2. Progress communication](#2-progress-communication)
-- [3. Phase completion report](#3-phase-completion-report)
-- [4. Final delivery report](#4-final-delivery-report)
-- [5. Reporting failures and blockers](#5-reporting-failures-and-blockers)
-- [6. Accuracy and evidence](#6-accuracy-and-evidence)
-- [7. Reporting proportionality](#7-reporting-proportionality)
-- [8. Final closure criteria](#8-final-closure-criteria)
+- [2. Phase completion reports](#2-phase-completion-reports)
+- [3. Plan document synchronization](#3-plan-document-synchronization)
+- [4. Verification reporting](#4-verification-reporting)
+- [5. Deviations and unresolved issues](#5-deviations-and-unresolved-issues)
+- [6. Final delivery report](#6-final-delivery-report)
+- [7. Completion criteria](#7-completion-criteria)
 
 ---
 
 ## 1. Reporting principles
 
-Reports must provide an accurate and useful account of the work performed.
+Reports must be:
 
-Follow these principles:
+- Accurate and based on actual work performed.
+- Concise but sufficiently detailed to establish what was delivered.
+- Explicit about completed and incomplete work.
+- Honest about verification results and limitations.
+- Consistent with the approved requirements and implementation plan.
 
-- Be concise, specific, and transparent.
-- Report actual changes, not intended changes.
-- Distinguish completed work from proposed work.
-- Distinguish verified behavior from unverified behavior.
-- Report failures and limitations honestly.
-- Identify deviations from the approved plan.
-- Avoid claiming success without evidence.
-- Adapt reporting detail to task complexity and risk.
+Never claim that a task, phase, test, or verification is complete without evidence.
 
-A report is not a substitute for verification.
+Distinguish clearly between:
 
-## 2. Progress communication
+- Planned work.
+- Work in progress.
+- Completed work.
+- Blocked or incomplete work.
 
-During implementation, communicate progress at meaningful milestones.
+Do not repeat the entire implementation plan in every progress report.
 
-Report when:
+## 2. Phase completion reports
 
-- A significant discovery affects the implementation.
-- A phase has been completed.
-- A blocker prevents progress.
-- A material deviation or scope change is identified.
-- An important technical decision needs user input.
+After completing an authorized phase, report:
 
-Avoid excessive updates for routine implementation details.
+### Phase identification
 
-Do not report an activity as complete merely because work has started.
+- Phase number and name.
+- Completion status.
 
-## 3. Phase completion report
+### Delivered work
 
-At the end of each implementation phase, provide a report containing the following sections, as applicable.
-
-### Deliverables
-
-Describe what was implemented.
-
-Focus on functionality and outcomes rather than a chronological list of coding activities.
-
-### Files and areas affected
-
-List the relevant files, modules, components, or infrastructure areas changed.
-
-Explain their purpose when it is not obvious.
-
-Do not claim files were modified unless they were actually changed.
+- Functionality or outcome delivered.
+- Relevant implementation decisions.
+- Files and components changed.
 
 ### Verification
 
-List the tests and checks executed, together with their actual results.
+- Tests and checks actually executed.
+- Results obtained.
+- Acceptance criteria satisfied.
+- Checks not executed and why.
 
-Distinguish between:
+### Outstanding items
 
-- Passed.
-- Failed.
-- Blocked.
-- Not executed.
-- Not applicable.
+- Known issues.
+- Limitations.
+- Dependencies or blockers.
+- Deviations from the approved plan.
 
-Include relevant commands and useful failure details.
+After reporting, update `plan.md` and wait for authorization before starting another phase, unless the user previously authorized multiple phases.
 
-### Outstanding issues
+## 3. Plan document synchronization
 
-Identify:
+When the task has a `plan.md`, it is the persistent record of the approved work and its actual execution.
 
-- Known defects.
-- Incomplete functionality.
-- Unverified behavior.
-- Environmental limitations.
-- Remaining risks.
-- Follow-up work.
+Keep it synchronized throughout implementation.
 
-Do not hide outstanding issues to make the report appear successful.
+### During execution
 
-### Plan deviations
+Update the document when meaningful progress occurs:
 
-Explain any differences from the approved plan.
+- Mark phases as pending, in progress, completed, or blocked.
+- Record delivered functionality.
+- Record relevant implementation decisions.
+- Update affected files when the actual changes differ from initial expectations.
+- Record test commands and actual results.
+- Document blockers and approved scope changes.
 
-Include:
+Do not update the plan with hypothetical results or claim unfinished work as completed.
+
+### At phase completion
+
+Before reporting a phase as complete:
+
+1. Verify its acceptance criteria.
+2. Record the actual deliverables.
+3. Record executed verification and results.
+4. Identify remaining issues.
+5. Update the phase status.
+
+### At final delivery
+
+Ensure `plan.md` reflects:
+
+- The final status of every phase.
+- Actual files and components affected.
+- Delivered functionality.
+- Verification commands and results.
+- Known limitations and unresolved issues.
+- Approved deviations from the original plan.
+
+Retain the completed `plan.md` as a project record. Do not delete it automatically.
+
+Do not rewrite the approved scope or conceal deviations when updating the document.
+
+## 4. Verification reporting
+
+Report verification using explicit outcomes.
+
+Use the following distinctions:
+
+- **Passed:** executed and completed successfully.
+- **Failed:** executed and produced a failure.
+- **Not executed:** not run, with the reason.
+- **Blocked:** could not run because of an external dependency or environment limitation.
+- **Not applicable:** irrelevant to the changed behavior, with a brief explanation when necessary.
+
+Whenever practical, include the actual command used.
+
+Examples:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Unit tests | Passed | `npm test` — 24 tests passed |
+| Type checking | Passed | `npm run typecheck` |
+| Production build | Not executed | Not required for this isolated change |
+
+Never infer successful execution from:
+
+- A test file existing.
+- A command being proposed.
+- A previous successful run.
+- A code review that did not execute the relevant checks.
+
+Report pre-existing failures separately from regressions introduced by the implementation.
+
+See `testing-and-verification.md` for detailed verification requirements.
+
+## 5. Deviations and unresolved issues
+
+Report any difference between the approved plan and actual implementation.
+
+For each material deviation, explain:
 
 - What changed.
 - Why it changed.
-- Whether it was authorized.
-- Its impact on the deliverable.
+- Whether the user approved it.
+- Its impact on functionality, architecture, testing, or scope.
 
-### Next step
+Distinguish approved adjustments from unapproved discoveries or pending decisions.
 
-Identify the next approved phase or the decision required from the user.
+If an important issue remains unresolved:
 
-By default, wait for authorization before starting the next phase.
+- Describe the issue.
+- Explain its impact.
+- Identify any affected acceptance criteria.
+- State what is needed to resolve it.
 
-## 4. Final delivery report
+Do not declare the task fully complete if essential acceptance criteria remain unmet.
 
-When all approved phases are complete, provide a consolidated report.
+## 6. Final delivery report
 
-Include:
+When the task is finished, provide a final report with the following sections.
 
 ### Summary
 
-Describe the original objective and the resulting outcome.
+Describe the delivered outcome and how it addresses the original request.
 
-### Delivered functionality
+### Implementation
 
-Summarize the implemented features, fixes, or improvements.
+List:
 
-Identify any approved requirements that were not completed.
-
-### Technical changes
-
-Summarize the relevant:
-
-- Files and modules affected.
-- Architectural changes.
-- API or data contract changes.
-- Configuration changes.
-- Dependencies introduced or removed.
-- Documentation updates.
-
-Avoid listing every minor implementation detail unless it is useful.
+- Relevant functionality delivered.
+- Important technical decisions.
+- Files and components affected.
 
 ### Verification results
 
-Summarize:
+List:
 
-- Tests executed and their results.
-- Linting, type checking, and build results.
-- Integration or end-to-end verification.
-- Manual verification, when relevant.
-- Checks not executed and why.
+- Commands and tests executed.
+- Actual results.
+- Checks not executed and reasons.
+- Known verification limitations.
 
-Clearly distinguish successful verification from outstanding uncertainty.
+### Deviations and limitations
 
-### Known limitations and risks
+Describe:
 
-Document unresolved issues, constraints, and behavior that remains unverified.
+- Differences from the approved plan.
+- Approved scope changes.
+- Remaining limitations.
+- Outstanding issues, if any.
 
-### Deviations and decisions
+If there were no deviations or unresolved issues, state that explicitly.
 
-Identify relevant deviations from the approved plan and important decisions made during implementation.
+### Plan document
 
-### Follow-up recommendations
+Identify the location of `plan.md` and confirm that it reflects the final implementation state.
 
-List optional improvements or work intentionally left outside the approved scope.
+Do not claim the document was created or updated if that did not happen.
 
-Do not present optional recommendations as unfinished required deliverables.
+### Completion status
 
-## 5. Reporting failures and blockers
+Clearly state whether the task is:
 
-When a phase cannot be completed successfully:
+- Completed.
+- Partially completed.
+- Blocked.
 
-- Explain what remains incomplete.
-- Identify the cause, if known.
-- Describe the impact.
-- Report what was successfully verified.
-- Identify possible resolutions.
-- Request a decision when the next action requires user input.
+A task is completed only when its required acceptance criteria have been verified or any remaining limitations have been explicitly accepted by the user.
 
-Do not label a partially completed phase as fully delivered.
+## 7. Completion criteria
 
-If the problem is environmental, distinguish it from an implementation defect.
+Before declaring final delivery complete, verify:
 
-If the cause is unknown, say so.
-
-## 6. Accuracy and evidence
-
-Reports must be traceable to actual work and verification.
-
-Never:
-
-- Invent test results.
-- Claim commands were executed when they were not.
-- Claim a successful build without running it.
-- Describe planned changes as completed.
-- Hide failing tests.
-- Present assumptions as confirmed behavior.
-- Claim full completion when acceptance criteria remain unverified.
-
-When useful, include concise command output or specific evidence.
-
-Do not overwhelm the report with irrelevant logs.
-
-## 7. Reporting proportionality
-
-Adapt report detail to the task.
-
-### Simple tasks
-
-A concise summary with changed areas and relevant verification may be sufficient.
-
-### Standard tasks
-
-Include deliverables, affected files, tests, results, and remaining issues.
-
-### Advanced tasks
-
-Include additional architectural, security, operational, compatibility, and deployment considerations when relevant.
-
-The report must always be sufficiently detailed to understand what changed and whether it was verified.
-
-## 8. Final closure criteria
-
-A task may be reported as complete when:
-
-- [ ] All approved deliverables have been addressed.
+- [ ] All authorized phases have been addressed.
+- [ ] Delivered functionality matches the approved requirements.
 - [ ] Acceptance criteria have been evaluated.
-- [ ] Required verification has been performed or limitations explicitly accepted.
-- [ ] Known issues and outstanding risks are documented.
-- [ ] Relevant deviations are explained.
-- [ ] The final report accurately reflects the implementation.
+- [ ] Relevant tests and checks have actual reported results.
+- [ ] Unexecuted checks and limitations are disclosed.
+- [ ] Deviations and scope changes are documented.
+- [ ] `plan.md` reflects actual implementation and verification results, when applicable.
+- [ ] No unrelated or unauthorized changes have been introduced.
+- [ ] The final report accurately describes the delivered work.
 
-If required deliverables remain incomplete, report the task as partially completed rather than complete.
-
-Completion must reflect the approved scope, not additional optional improvements.
+A clear report is part of the deliverable, not an optional summary.
