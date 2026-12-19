@@ -3,6 +3,23 @@
 
 Detailed instructions for designing, executing, and reporting tests and verification activities throughout implementation.
 
+## Contents
+
+- [1. Verification principles](#1-verification-principles)
+- [2. Establish the baseline](#2-establish-the-baseline)
+- [3. Derive tests from requirements](#3-derive-tests-from-requirements)
+- [4. Select appropriate test levels](#4-select-appropriate-test-levels)
+- [5. Test quality](#5-test-quality)
+- [6. Implement and verify incrementally](#6-implement-and-verify-incrementally)
+- [7. Review changes beyond automated tests](#7-review-changes-beyond-automated-tests)
+- [8. Verification evidence](#8-verification-evidence)
+- [9. Handling test environment limitations](#9-handling-test-environment-limitations)
+- [10. Verification proportionality](#10-verification-proportionality)
+- [11. Phase completion criteria](#11-phase-completion-criteria)
+- [12. Verification reporting](#12-verification-reporting)
+
+---
+
 ## 1. Verification principles
 
 Verification must demonstrate that the implementation satisfies the approved requirements.

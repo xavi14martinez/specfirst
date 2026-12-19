@@ -3,6 +3,22 @@
 
 Detailed instructions for handling requirement changes, scope adjustments, and exceptions during software development.
 
+## Contents
+
+- [1. Scope management principles](#1-scope-management-principles)
+- [2. Classify changes](#2-classify-changes)
+- [3. Evaluate change impact](#3-evaluate-change-impact)
+- [4. Request approval for material changes](#4-request-approval-for-material-changes)
+- [5. Changes discovered during implementation](#5-changes-discovered-during-implementation)
+- [6. Technical improvements and refactoring](#6-technical-improvements-and-refactoring)
+- [7. Requirement conflicts](#7-requirement-conflicts)
+- [8. Emergency exceptions](#8-emergency-exceptions)
+- [9. User-requested workflow simplification](#9-user-requested-workflow-simplification)
+- [10. Decision traceability](#10-decision-traceability)
+- [11. Scope change completion criteria](#11-scope-change-completion-criteria)
+
+---
+
 ## 1. Scope management principles
 
 The approved requirements and implementation plan define the boundaries of the work.

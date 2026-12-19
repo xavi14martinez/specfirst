@@ -3,6 +3,19 @@
 
 Detailed instructions for communicating implementation progress, phase completion, and final delivery.
 
+## Contents
+
+- [1. Reporting principles](#1-reporting-principles)
+- [2. Progress communication](#2-progress-communication)
+- [3. Phase completion report](#3-phase-completion-report)
+- [4. Final delivery report](#4-final-delivery-report)
+- [5. Reporting failures and blockers](#5-reporting-failures-and-blockers)
+- [6. Accuracy and evidence](#6-accuracy-and-evidence)
+- [7. Reporting proportionality](#7-reporting-proportionality)
+- [8. Final closure criteria](#8-final-closure-criteria)
+
+---
+
 ## 1. Reporting principles
 
 Reports must provide an accurate and useful account of the work performed.

@@ -3,6 +3,21 @@
 
 Detailed instructions for investigating, understanding, and validating software requirements before implementation planning.
 
+## Contents
+
+- [1. Discovery objectives](#1-discovery-objectives)
+- [2. Investigate before interviewing](#2-investigate-before-interviewing)
+- [3. Identify requirement gaps](#3-identify-requirement-gaps)
+- [4. Conduct the requirements interview](#4-conduct-the-requirements-interview)
+- [5. Define scope and boundaries](#5-define-scope-and-boundaries)
+- [6. Define acceptance criteria](#6-define-acceptance-criteria)
+- [7. Assess risks and unresolved decisions](#7-assess-risks-and-unresolved-decisions)
+- [8. Requirements readiness gate](#8-requirements-readiness-gate)
+- [9. Validate with the user](#9-validate-with-the-user)
+- [10. Discovery output](#10-discovery-output)
+
+---
+
 ## 1. Discovery objectives
 
 The objective is to understand the problem and the expected outcome, not to jump immediately to a technical solution.

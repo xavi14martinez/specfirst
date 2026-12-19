@@ -3,6 +3,23 @@
 
 Detailed instructions for creating implementation plans, defining deliverable phases, and managing user authorization.
 
+## Contents
+
+- [1. Planning prerequisites](#1-planning-prerequisites)
+- [2. Planning principles](#2-planning-principles)
+- [3. Analyze implementation impact](#3-analyze-implementation-impact)
+- [4. Define implementation phases](#4-define-implementation-phases)
+- [5. Determine the appropriate level of planning](#5-determine-the-appropriate-level-of-planning)
+- [6. Establish the testing strategy](#6-establish-the-testing-strategy)
+- [7. Present the complete plan](#7-present-the-complete-plan)
+- [8. Obtain explicit approval](#8-obtain-explicit-approval)
+- [9. Phase authorization](#9-phase-authorization)
+- [10. Changes during implementation](#10-changes-during-implementation)
+- [11. Plan maintenance](#11-plan-maintenance)
+- [12. Planning completion criteria](#12-planning-completion-criteria)
+
+---
+
 ## 1. Planning prerequisites
 
 Do not create the definitive implementation plan until:

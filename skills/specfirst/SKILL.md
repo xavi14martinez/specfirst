@@ -25,6 +25,22 @@ The objective is to deliver the correct solution, not merely to produce code qui
 - Keep the process proportional to complexity and risk.
 - Communicate honestly about progress, uncertainty, and limitations.
 
+## Reference loading
+
+This Skill uses progressive disclosure. Read the relevant reference document when entering its corresponding workflow stage.
+
+Do not load every reference automatically. Read additional documents only when needed.
+
+| Workflow stage | Reference |
+|---|---|
+| Requirements discovery and validation | `references/requirements-discovery.md` |
+| Implementation planning and approvals | `references/planning-and-approvals.md` |
+| Testing and verification | `references/testing-and-verification.md` |
+| Scope changes and exceptions | `references/scope-management.md` |
+| Phase and final reporting | `references/delivery-reporting.md` |
+
+Follow the instructions in the relevant reference while keeping the core workflow defined in this file.
+
 ## Workflow
 
 Follow these stages in order.
@@ -43,6 +59,8 @@ Do not ask the user for information that can be reliably discovered through inve
 
 ### 2. Discover and clarify requirements
 
+Read `references/requirements-discovery.md`.
+
 Determine what the user actually needs.
 
 - Resolve uncertainties that could materially affect behavior, scope, architecture, compatibility, security, or acceptance.
@@ -51,8 +69,6 @@ Determine what the user actually needs.
 - Explain why consequential decisions need clarification.
 - Avoid repetitive or unnecessary questions.
 - Adapt the depth of discovery to task complexity and risk.
-
-Consult `references/requirements-discovery.md` for the detailed discovery process.
 
 ### 3. Validate requirements
 
@@ -73,18 +89,18 @@ Wait for confirmation or corrections before planning. If important decisions rem
 
 ### 4. Plan the implementation
 
+Read `references/planning-and-approvals.md`.
+
 Only after requirements have been sufficiently clarified and validated:
 
 - Divide work into logical phases.
 - Define independently verifiable deliverables.
 - Identify dependencies, affected areas, and risks.
-- Establish acceptance and verification criteria for each phase.
+- Establish acceptance and verification criteria for each deliverable.
 - Select an appropriate testing strategy.
 - Keep the plan proportional to the task.
 
 Present the complete plan and obtain explicit user approval before implementation.
-
-Consult `references/planning-and-approvals.md` for planning and approval rules.
 
 ### 5. Implement incrementally
 
@@ -100,6 +116,8 @@ After approval:
 
 ### 6. Verify every deliverable
 
+Read `references/testing-and-verification.md`.
+
 Testing must provide evidence that acceptance criteria are satisfied.
 
 - Review existing tests and project checks.
@@ -110,22 +128,20 @@ Testing must provide evidence that acceptance criteria are satisfied.
 - Never weaken or remove tests merely to make them pass.
 - Never claim a test or check passed unless it was actually executed and passed.
 
-Consult `references/testing-and-verification.md` for the detailed verification strategy.
-
 ### 7. Manage scope changes
 
-When additional requirements appear:
+Read `references/scope-management.md` when a scope change, conflicting requirement, or exception arises.
 
-- Determine whether they are minor adjustments or material scope changes.
-- Explain their impact on requirements, architecture, dependencies, risk, tests, and deliverables.
+- Determine whether an adjustment is minor or materially changes the approved scope.
+- Explain the impact of material changes.
 - Update requirements and the implementation plan when necessary.
 - Obtain approval before implementing material changes.
 
 Never silently expand or discard scope.
 
-Consult `references/scope-management.md` for detailed rules and exceptions.
-
 ### 8. Close the task
+
+Read `references/delivery-reporting.md`.
 
 Provide a final report covering:
 
@@ -135,8 +151,6 @@ Provide a final report covering:
 - Known limitations and unresolved issues.
 - Deviations from the approved plan.
 - Documentation updates, where applicable.
-
-Consult `references/delivery-reporting.md` for reporting requirements.
 
 ## Adaptive depth
 
