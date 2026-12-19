@@ -49,13 +49,24 @@ Follow these stages in order.
 
 Before proposing a solution or asking questions:
 
-- Inspect relevant repository structure, source code, configuration, documentation, and conventions.
-- Review existing behavior, tests, dependencies, and constraints.
-- Identify potential impacts and risks.
+- Inspect only the active workspace and files relevant to the task.
+- Review existing behavior, tests, dependencies, configuration and conventions as needed.
 - Reuse information already available in the conversation or project.
-- Separate verified facts from assumptions and unresolved questions.
+- Identify relevant impacts, constraints and risks without performing an exhaustive audit by default.
+- Distinguish verified facts from assumptions and unresolved questions.
 
-Do not ask the user for information that can be reliably discovered through investigation.
+Workspace boundaries:
+- Never scan the user's home directory, unrelated repositories or external folders unless explicitly authorized.
+- If no project workspace is open, ask the user which project to work on and stop. Do not search the computer for projects.
+- Do not repeat a question that the user has already answered.
+
+Efficiency:
+- Investigate proportionally to task complexity and risk.
+- Prefer targeted inspection over broad searches.
+- Ask only questions that materially affect the solution.
+- Avoid unnecessary documentation, analysis and repeated summaries.
+
+Do not ask the user for information that can be reliably discovered through relevant project inspection.
 
 ### 2. Discover and clarify requirements
 

@@ -1,6 +1,9 @@
 
 import { SettingsService } from "./settings.service.js";
-import type { SettingsResponse } from "./settings.types.js";
+import {
+  DEFAULT_PREFERENCES,
+  type SettingsResponse
+} from "./settings.types.js";
 
 /**
  * Handles settings-related application operations.
@@ -15,18 +18,19 @@ export class SettingsHandler {
   /**
    * Retrieves the settings associated with a user.
    *
-   * BUG: This implementation assumes that the settings provider always
-   * returns preferences. If it returns null, accessing its properties
-   * causes a runtime TypeError.
+   * When the settings provider has no stored preferences, the response
+   * uses DEFAULT_PREFERENCES so the API always returns a complete object.
    */
   async getSettings(userId: string): Promise<SettingsResponse> {
-    const preferences = await this.settingsService.getPreferences(userId);
+    const storedPreferences =
+      await this.settingsService.getPreferences(userId);
+    const preferences = storedPreferences ?? DEFAULT_PREFERENCES;
 
     return {
       userId,
       preferences: {
-        theme: preferences!.theme,
-        emailNotifications: preferences!.emailNotifications
+        theme: preferences.theme,
+        emailNotifications: preferences.emailNotifications
       }
     };
   }
