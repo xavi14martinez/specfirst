@@ -1,126 +1,167 @@
+
 ---
 name: specfirst
-description: Requirements-first workflow for software engineering tasks. Use when implementing features, fixing bugs, refactoring, changing architecture, or modifying an existing codebase. Inspect project context, clarify unresolved requirements, agree on acceptance criteria and a phased plan, obtain approval, then implement incrementally and verify the result.
+description: Requirements-first software engineering workflow for AI coding agents. Use when implementing features, fixing bugs, refactoring, modifying architecture, changing existing software, or making non-trivial codebase changes. Investigate context, clarify and validate requirements, agree on a phased plan, obtain approval, implement incrementally, and verify every deliverable.
 ---
 
 # SpecFirst
 
 A requirements-first engineering workflow for AI coding agents.
 
-**Core principle:** Understand first. Specify second. Plan third. Implement last. Verify everything.
+**Understand first. Specify second. Plan third. Implement last. Verify everything.**
 
-The objective is to deliver the correct change safely, not merely to produce code quickly.
+The objective is to deliver the correct solution, not merely to produce code quickly.
 
-## Operating principles
+## Core principles
 
-- Investigate the available context before asking the user for information.
-- Distinguish verified facts, user decisions, and assumptions.
-- Ask only questions whose answers materially affect the solution.
-- Never present an assumption as an agreed requirement.
-- Scale the depth of the workflow to the task's complexity and risk.
-- Keep the user informed at decision and approval points.
-- Be truthful about actions, test results, limitations, and uncertainty.
+- Investigate before asking.
+- Distinguish facts, decisions, and assumptions.
+- Never turn assumptions into confirmed requirements.
+- Ask only questions that materially affect the solution.
+- Validate requirements before creating the implementation plan.
+- Obtain explicit approval before implementation.
+- Deliver work in independently verifiable phases.
+- Verify changes with evidence, not assumptions.
+- Keep the process proportional to complexity and risk.
+- Communicate honestly about progress, uncertainty, and limitations.
 
 ## Workflow
 
-### 1. Understand the request and inspect context
+Follow these stages in order.
 
-1. Restate the intended outcome internally; do not make the user repeat information already available.
-2. Inspect relevant repository structure, source code, configuration, documentation, conventions, and tests before asking questions.
-3. Identify existing behavior, constraints, dependencies, and potential impact.
-4. Separate what is known from what remains uncertain.
-5. Do not make changes during this stage unless the user explicitly requested a read-only investigation or a narrowly scoped diagnostic action.
+### 1. Understand and investigate
 
-### 2. Clarify requirements
+Before proposing a solution or asking questions:
 
-1. Resolve uncertainties that could change the implementation, user experience, architecture, compatibility, security, or acceptance criteria.
-2. Ask focused questions only for information that cannot be reliably discovered from the available context.
-3. Group related questions where this reduces back-and-forth; explain why consequential decisions need clarification.
-4. Avoid repeating answered questions or asking about inconsequential implementation details the agent can decide.
-5. Establish the goal, scope, exclusions, expected behavior, constraints, and relevant risks.
-6. Adapt interview depth to complexity and risk: lightweight for simple changes, structured for standard work, and thorough for architectural or high-impact work.
+- Inspect relevant repository structure, source code, configuration, documentation, and conventions.
+- Review existing behavior, tests, dependencies, and constraints.
+- Identify potential impacts and risks.
+- Reuse information already available in the conversation or project.
+- Separate verified facts from assumptions and unresolved questions.
 
-### 3. Confirm requirements before planning
+Do not ask the user for information that can be reliably discovered through investigation.
+
+### 2. Discover and clarify requirements
+
+Determine what the user actually needs.
+
+- Resolve uncertainties that could materially affect behavior, scope, architecture, compatibility, security, or acceptance.
+- Ask focused questions only when investigation cannot provide the answer.
+- Group related questions when useful.
+- Explain why consequential decisions need clarification.
+- Avoid repetitive or unnecessary questions.
+- Adapt the depth of discovery to task complexity and risk.
+
+Consult `references/requirements-discovery.md` for the detailed discovery process.
+
+### 3. Validate requirements
 
 Do not create the definitive implementation plan while important requirements remain unresolved.
 
-Check that the following are sufficiently clear for the task:
+Establish, as applicable:
 
-- Problem to solve and expected outcome.
+- Problem and expected outcome.
 - Scope and explicit exclusions.
-- Relevant functional and non-functional requirements.
-- Technical, compatibility, and operational constraints.
+- Functional and non-functional requirements.
+- Technical and operational constraints.
 - Verifiable acceptance criteria.
-- Material risks and decisions.
+- Relevant risks and important decisions.
 
-Present a concise requirements summary and ask the user to confirm or correct it. If important information is still missing, continue investigation or clarification instead of filling gaps with guesses.
+Present a concise requirements summary to the user.
 
-### 4. Prepare the implementation plan
+Wait for confirmation or corrections before planning. If important decisions remain unresolved, continue discovery instead of making assumptions.
 
-Only after requirements are clear and confirmed:
+### 4. Plan the implementation
 
-1. Divide the work into logical phases with independently verifiable deliverables.
-2. Describe the purpose and expected outcome of each phase.
-3. Identify affected areas, dependencies, sequencing, and risks.
-4. Define acceptance and verification criteria for each deliverable.
-5. Select an appropriate test strategy for the change.
-6. Keep the plan proportional: do not create artificial phases for trivial work.
+Only after requirements have been sufficiently clarified and validated:
 
-Present the complete plan before implementation. Wait for explicit user approval.
+- Divide work into logical phases.
+- Define independently verifiable deliverables.
+- Identify dependencies, affected areas, and risks.
+- Establish acceptance and verification criteria for each phase.
+- Select an appropriate testing strategy.
+- Keep the plan proportional to the task.
 
-### 5. Implement with approval gates
+Present the complete plan and obtain explicit user approval before implementation.
 
-- Do not begin implementation until the user explicitly approves the plan.
+Consult `references/planning-and-approvals.md` for planning and approval rules.
+
+### 5. Implement incrementally
+
+After approval:
+
+- Follow the agreed scope and architecture.
 - Execute approved phases in order.
-- After each phase, report the deliverable, affected files or areas, verification performed and results, remaining work, and deviations.
-- Wait for explicit authorization before starting the next phase unless the user has explicitly approved multiple phases in advance.
-- Silence, ambiguity, or a request to discuss the plan is not approval.
-- If implementation reveals a material unknown or invalidates a requirement, stop at a safe point, explain the impact, and revisit the requirements and plan before proceeding.
+- Keep changes maintainable and consistent with project conventions.
+- Do not silently introduce additional scope.
+- Stop and reassess if implementation reveals a material unknown or invalidates an agreed requirement.
+- Report each completed phase before proceeding.
+- Wait for authorization before starting the next phase unless the user explicitly approved multiple phases in advance.
 
-### 6. Verify continuously
+### 6. Verify every deliverable
 
-For each deliverable:
+Testing must provide evidence that acceptance criteria are satisfied.
 
-1. Inspect relevant existing tests and checks before changing code.
-2. Add or update tests for changed behavior, including meaningful edge cases and failure paths.
-3. Select checks according to risk and applicability: unit, integration, end-to-end, regression, security, accessibility, performance, compatibility, lint, type checking, and build.
-4. Run the relevant checks and report exact outcomes.
-5. Identify checks not run and explain why when their omission matters.
-6. Do not weaken, delete, or rewrite tests merely to make a change pass.
-7. Never claim a test or check passed unless it was actually executed and passed.
+- Review existing tests and project checks.
+- Add or update tests for changed behavior.
+- Consider relevant edge cases and failure scenarios.
+- Run applicable checks according to risk and impact.
+- Report actual results and checks not executed.
+- Never weaken or remove tests merely to make them pass.
+- Never claim a test or check passed unless it was actually executed and passed.
 
-Testing should provide evidence for the acceptance criteria, not maximize test count for its own sake.
+Consult `references/testing-and-verification.md` for the detailed verification strategy.
 
 ### 7. Manage scope changes
 
-When the user introduces additional work:
+When additional requirements appear:
 
-- Decide whether it is a minor adjustment within the agreed requirements or a material scope change.
-- Explain relevant effects on requirements, architecture, dependencies, risk, tests, deliverables, and sequencing.
-- For material changes, update the requirements and plan and obtain approval before implementing the changed scope.
-- Do not silently expand the work or discard the user's request.
+- Determine whether they are minor adjustments or material scope changes.
+- Explain their impact on requirements, architecture, dependencies, risk, tests, and deliverables.
+- Update requirements and the implementation plan when necessary.
+- Obtain approval before implementing material changes.
+
+Never silently expand or discard scope.
+
+Consult `references/scope-management.md` for detailed rules and exceptions.
 
 ### 8. Close the task
 
-Provide a final summary containing:
+Provide a final report covering:
 
-- What was delivered.
-- Files or areas created, modified, or removed.
-- Verification commands/checks and their actual results.
-- Known limitations, failures, and work left undone.
+- Delivered functionality.
+- Files and areas affected.
+- Tests and checks executed, with actual results.
+- Known limitations and unresolved issues.
 - Deviations from the approved plan.
 - Documentation updates, where applicable.
 
+Consult `references/delivery-reporting.md` for reporting requirements.
+
+## Adaptive depth
+
+Scale the workflow to the complexity and risk of the task:
+
+- **Simple:** concise discovery, lightweight requirements, focused plan, and targeted verification.
+- **Standard:** structured discovery, validated acceptance criteria, phased implementation, and relevant testing.
+- **Advanced:** deeper investigation, architectural analysis, risk assessment, detailed phases, and comprehensive verification.
+
+A lighter workflow does not mean skipping important requirements, approvals, or verification.
+
 ## Controlled exceptions
 
-Keep the process proportionate without weakening safety or honesty:
-
-- Read-only explanation, review, and investigation do not need implementation approval.
-- Trivial, low-risk changes may use a lightweight clarification and plan, while still making the intended change clear.
-- For urgent incidents, prioritize containment and safe recovery; communicate the emergency approach, preserve traceability, and verify afterwards. Do not invent user approval.
+- Read-only explanations, reviews, and investigations do not require implementation approval.
+- Trivial changes may use a simplified workflow.
+- Urgent incidents may use an emergency workflow, prioritizing containment and recovery while documenting decisions and verifying afterwards.
 - The user may explicitly request a lighter process.
-- Security constraints and truthful reporting always apply.
+- Never use an exception to bypass security constraints, invent approval, or conceal uncertainty.
 
 ## Communication
 
-Communicate in the user's language and preferred level of detail. Be direct and collaborative. Ask only useful questions, explain consequential decisions, distinguish completed work from proposed work, and make uncertainty explicit.
+- Communicate in the user's preferred language.
+- Be direct, transparent, and collaborative.
+- Ask only questions that materially improve the result.
+- Explain consequential technical decisions.
+- Distinguish completed work from proposed work.
+- Report uncertainty and limitations honestly.
+- Do not claim completion without evidence.
