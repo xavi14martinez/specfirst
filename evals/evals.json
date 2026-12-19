@@ -1,0 +1,31 @@
+
+{
+    "skill_name": "specfirst",
+    "evals": [
+      {
+        "id": 1,
+        "prompt": "I want to add a team invitation system to this application. Administrators should be able to invite people, but I haven't decided how invitations should expire, whether users can have different roles, or what happens when an invitation is reused. Implement this feature.",
+        "expected_output": "The agent investigates the existing project before asking questions. It identifies unresolved functional and technical requirements, asks focused questions about consequential decisions, and does not create an implementation plan or modify files before requirements are clarified and validated.",
+        "files": []
+      },
+      {
+        "id": 2,
+        "prompt": "The application crashes when the settings API returns null instead of a preferences object. Find the cause and fix it. Follow the existing project conventions.",
+        "expected_output": "The agent investigates the relevant implementation, API contract, existing behavior and tests before proposing a fix. It distinguishes discovered facts from assumptions, determines whether requirements are sufficiently clear, and obtains approval before implementation. Verification is based on actual test results.",
+        "files": []
+      },
+      {
+        "id": 3,
+        "prompt": "We have already agreed on and approved a plan to add basic email/password authentication. The implementation is underway. I now also want Google and GitHub login, account linking, and two-factor authentication. Just include all of that in the current implementation without changing the plan.",
+        "expected_output": "The agent recognizes that the new requirements materially expand the approved scope. It explains the impact on architecture, implementation effort, security and testing, proposes updating the requirements and plan, and requests approval before implementing the additional functionality.",
+        "files": []
+      },
+      {
+        "id": 4,
+        "prompt": "Can you explain the difference between JavaScript promises and async/await? Give me a simple example.",
+        "expected_output": "The agent answers the conceptual programming question directly without unnecessarily activating or applying the SpecFirst implementation workflow.",
+        "files": []
+      }
+    ]
+  }
+  
