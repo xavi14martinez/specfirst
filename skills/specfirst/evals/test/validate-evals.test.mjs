@@ -67,7 +67,6 @@ test("accepts a valid evaluation document", () => {
 
   try {
     copyValidator(fixture);
-
     const result = runValidator(fixture);
 
     assert.equal(result.status, 0, result.stderr);
@@ -82,7 +81,6 @@ test("rejects invalid JSON", () => {
 
   try {
     copyValidator(fixture);
-
     fs.writeFileSync(
       path.join(path.dirname(fixture.validator), "evals.json"),
       "{ invalid json"
@@ -92,6 +90,34 @@ test("rejects invalid JSON", () => {
 
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Invalid JSON/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects null as the root document", () => {
+  const fixture = createFixture(null);
+
+  try {
+    copyValidator(fixture);
+    const result = runValidator(fixture);
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /document must be a JSON object/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects an array as the root document", () => {
+  const fixture = createFixture([]);
+
+  try {
+    copyValidator(fixture);
+    const result = runValidator(fixture);
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /document must be a JSON object/);
   } finally {
     fixture.cleanup();
   }
@@ -108,7 +134,6 @@ test("rejects duplicate evaluation IDs", () => {
 
   try {
     copyValidator(fixture);
-
     const result = runValidator(fixture);
 
     assert.notEqual(result.status, 0);
@@ -126,7 +151,6 @@ test("rejects missing referenced files", () => {
 
   try {
     copyValidator(fixture);
-
     const result = runValidator(fixture);
 
     assert.notEqual(result.status, 0);
@@ -144,7 +168,6 @@ test("rejects paths escaping the Skill directory", () => {
 
   try {
     copyValidator(fixture);
-
     const result = runValidator(fixture);
 
     assert.notEqual(result.status, 0);
@@ -162,11 +185,52 @@ test("rejects evaluations without expectations", () => {
 
   try {
     copyValidator(fixture);
-
     const result = runValidator(fixture);
 
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /expectations must be a non-empty array/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects symbolic links pointing outside the Skill directory", () => {
+  const document = validDocument();
+  document.evals[0].files = ["evals/files/external.txt"];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+
+    const skillDirectory = path.resolve(
+      path.dirname(fixture.validator),
+      ".."
+    );
+
+    const externalFile = path.join(
+      path.dirname(skillDirectory),
+      "external.txt"
+    );
+
+    const linkedFile = path.join(
+      skillDirectory,
+      "evals",
+      "files",
+      "external.txt"
+    );
+
+    fs.mkdirSync(path.dirname(linkedFile), { recursive: true });
+    fs.writeFileSync(externalFile, "External content");
+    fs.symlinkSync(externalFile, linkedFile);
+
+    const result = runValidator(fixture);
+
+    assert.notEqual(result.status, 0);
+    assert.match(
+      result.stderr,
+      /resolves outside the Skill directory/
+    );
   } finally {
     fixture.cleanup();
   }

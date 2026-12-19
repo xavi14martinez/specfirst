@@ -14,10 +14,43 @@ function error(message) {
   errors.push(message);
 }
 
+function isInsideDirectory(directory, target) {
+  const relativePath = path.relative(directory, target);
+
+  return (
+    relativePath === "" ||
+    (relativePath !== ".." &&
+      !relativePath.startsWith(`..${path.sep}`) &&
+      !path.isAbsolute(relativePath))
+  );
+}
+
+function printResults(skillName) {
+  console.log("\nSpecFirst Evaluation Validator");
+  console.log("--------------------------------");
+
+  for (const warning of warnings) {
+    console.warn(`WARNING: ${warning}`);
+  }
+
+  if (errors.length > 0) {
+    for (const message of errors) {
+      console.error(`ERROR: ${message}`);
+    }
+
+    console.error(`\nValidation failed with ${errors.length} error(s).`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(`Skill: ${skillName}`);
+  console.log("Validation passed.");
+}
+
 function validate() {
   if (!fs.existsSync(evalsPath)) {
-    console.error("ERROR: evals.json not found.");
-    process.exitCode = 1;
+    error("evals.json not found.");
+    printResults("unknown");
     return;
   }
 
@@ -26,13 +59,19 @@ function validate() {
   try {
     document = JSON.parse(fs.readFileSync(evalsPath, "utf8"));
   } catch (cause) {
-    console.error(`ERROR: Invalid JSON: ${cause.message}`);
-    process.exitCode = 1;
+    error(`Invalid JSON: ${cause.message}`);
+    printResults("unknown");
     return;
   }
 
-  if (!document || typeof document !== "object" || Array.isArray(document)) {
+  if (
+    document === null ||
+    typeof document !== "object" ||
+    Array.isArray(document)
+  ) {
     error("The document must be a JSON object.");
+    printResults("unknown");
+    return;
   }
 
   if (typeof document.skill_name !== "string" || !document.skill_name.trim()) {
@@ -44,16 +83,21 @@ function validate() {
   }
 
   if (errors.length > 0) {
-    printResults();
+    printResults(document.skill_name || "unknown");
     return;
   }
 
   const usedIds = new Set();
+  const realSkillDirectory = fs.realpathSync(skillDirectory);
 
   document.evals.forEach((evaluation, index) => {
     const label = `Evaluation ${index + 1}`;
 
-    if (!evaluation || typeof evaluation !== "object" || Array.isArray(evaluation)) {
+    if (
+      evaluation === null ||
+      typeof evaluation !== "object" ||
+      Array.isArray(evaluation)
+    ) {
       error(`${label}: must be an object.`);
       return;
     }
@@ -104,13 +148,8 @@ function validate() {
       }
 
       const absolutePath = path.resolve(skillDirectory, file);
-      const relativePath = path.relative(skillDirectory, absolutePath);
 
-      if (
-        relativePath === ".." ||
-        relativePath.startsWith(`..${path.sep}`) ||
-        path.isAbsolute(relativePath)
-      ) {
+      if (!isInsideDirectory(skillDirectory, absolutePath)) {
         error(`${label}: file path escapes the Skill directory: ${file}`);
         continue;
       }
@@ -120,7 +159,14 @@ function validate() {
         continue;
       }
 
-      if (!fs.statSync(absolutePath).isFile()) {
+      const realFilePath = fs.realpathSync(absolutePath);
+
+      if (!isInsideDirectory(realSkillDirectory, realFilePath)) {
+        error(`${label}: referenced file resolves outside the Skill directory: ${file}`);
+        continue;
+      }
+
+      if (!fs.statSync(realFilePath).isFile()) {
         error(`${label}: referenced path is not a file: ${file}`);
       }
     }
@@ -130,40 +176,7 @@ function validate() {
     warnings.push("Consider adding more evaluation scenarios.");
   }
 
-  printResults();
-}
-
-function printResults() {
-  console.log("\nSpecFirst Evaluation Validator");
-  console.log("--------------------------------");
-
-  if (warnings.length > 0) {
-    for (const warning of warnings) {
-      console.warn(`WARNING: ${warning}`);
-    }
-  }
-
-  if (errors.length > 0) {
-    for (const message of errors) {
-      console.error(`ERROR: ${message}`);
-    }
-
-    console.error(`\nValidation failed with ${errors.length} error(s).`);
-    process.exitCode = 1;
-    return;
-  }
-
-  console.log(`Skill: ${documentName()}`);
-  console.log("Validation passed.");
-}
-
-function documentName() {
-  try {
-    const document = JSON.parse(fs.readFileSync(evalsPath, "utf8"));
-    return document.skill_name;
-  } catch {
-    return "unknown";
-  }
+  printResults(document.skill_name);
 }
 
 validate();
