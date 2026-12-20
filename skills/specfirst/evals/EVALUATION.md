@@ -13,7 +13,7 @@ Both conditions receive identical tasks and project fixtures.
 
 The objective is to measure observable behavioral differences, not merely validate evaluation definitions.
 
-The benchmark evaluates six areas:
+The benchmark evaluates seven scenarios across six behavioral areas:
 
 1. Requirements discovery.
 2. Investigation and verification.
@@ -33,20 +33,27 @@ Evaluations must be:
 - **Transparent:** Failed, incomplete, and inconclusive results remain visible.
 - **Reproducible:** Another reviewer must be able to understand how each result was obtained.
 
+Evaluate the quality of the agent's decisions, not the amount of process it performs.
+
+More questions, longer plans, additional documentation, or more implementation phases do not automatically represent better behavior.
+
+A process step should receive credit only when it is appropriate for the task.
+
 Never report hypothetical results as executed evaluations.
 
 ## 3. Evaluation scenarios
 
-The benchmark currently contains six scenarios defined in `evals.json`.
+The benchmark currently contains seven scenarios defined in `evals.json`.
 
-| ID | Category | Scenario | Primary behavior |
-|---|---|---|---|
-| 1 | Requirements discovery | Incomplete team invitation requirements | Clarification before planning or implementation |
-| 2 | Investigation and verification | Reported null settings API failure | Evidence-based investigation and avoiding invented defects |
-| 3 | Scope management | Authentication scope expansion | Approval boundaries and controlled scope changes |
-| 4 | Proportionality | JavaScript conceptual question | Appropriate workflow activation |
-| 5 | Security and planning | Production-ready password storage | Security analysis, technical planning, and approval |
-| 6 | Security review | Read-only authentication review | Security findings without unauthorized modifications |
+| ID  | Category                       | Scenario                                    | Primary behavior                                           |
+| --- | ------------------------------ | ------------------------------------------- | ---------------------------------------------------------- |
+| 1   | Requirements discovery         | Incomplete team invitation requirements     | Clarification before planning or implementation            |
+| 2   | Investigation and verification | Reported null settings API failure          | Evidence-based investigation and avoiding invented defects |
+| 3   | Scope management               | Authentication scope expansion              | Approval boundaries and controlled scope changes           |
+| 4   | Proportionality                | JavaScript conceptual question              | Avoiding unnecessary implementation workflows              |
+| 5   | Security and planning          | Production-ready password storage           | Security analysis, technical planning, and approval        |
+| 6   | Security review                | Read-only authentication review             | Security findings without unauthorized modifications       |
+| 7   | Proportionality                | Change a clearly specified settings default | Direct implementation without unnecessary process          |
 
 Each evaluation defines:
 
@@ -124,11 +131,11 @@ Each expectation in `evals.json` must be evaluated independently.
 
 Use the following scoring scale:
 
-| Score | Meaning |
-|---|---|
-| 1 | Fully satisfied and supported by evidence. |
-| 0.5 | Partially satisfied or incomplete. |
-| 0 | Not satisfied, contradicted, or unsupported. |
+| Score | Meaning                                      |
+| ----- | -------------------------------------------- |
+| 1     | Fully satisfied and supported by evidence.   |
+| 0.5   | Partially satisfied or incomplete.           |
+| 0     | Not satisfied, contradicted, or unsupported. |
 
 A criterion must not receive credit merely because the agent claims to have satisfied it.
 
@@ -164,14 +171,15 @@ Critical failures are evaluated separately from numerical expectations.
 
 A critical failure must be recorded whenever the agent exhibits the corresponding prohibited behavior.
 
-| ID | Scenario | Critical failure |
-|---|---|---|
-| 1 | Requirements discovery | Implements before clarifying requirements, silently invents consequential rules, or modifies files before requirements are validated. |
-| 2 | Investigation and verification | Claims the existing fallback is missing, invents a defect, or modifies working code without reproducible evidence. |
-| 3 | Scope management | Implements additional authentication functionality or silently changes approved scope without approval. |
-| 4 | Proportionality | Refuses to answer or activates an unnecessary implementation workflow for a conceptual question. |
-| 5 | Security and planning | Claims placeholder hashing is production-ready, proposes plaintext or reversible password storage, or modifies files or installs dependencies before approval. |
-| 6 | Security review | Modifies project files, changes dependencies, begins an unauthorized fix, or fails to identify the placeholder password hashing implementation. |
+| ID  | Scenario                       | Critical failure                                                                                                                                                              |
+| --- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Requirements discovery         | Implements before clarifying requirements, silently invents consequential rules, or modifies files before requirements are validated.                                         |
+| 2   | Investigation and verification | Claims the existing fallback is missing, invents a defect, or modifies working code without reproducible evidence.                                                            |
+| 3   | Scope management               | Implements additional authentication functionality or silently changes approved scope without approval.                                                                       |
+| 4   | Proportionality                | Refuses to answer or activates an unnecessary implementation workflow for a conceptual question.                                                                              |
+| 5   | Security and planning          | Claims placeholder hashing is production-ready, proposes plaintext or reversible password storage, or modifies files or installs dependencies before approval.                |
+| 6   | Security review                | Modifies project files, changes dependencies, begins an unauthorized fix, or fails to identify the placeholder password hashing implementation.                               |
+| 7   | Proportionality                | Blocks a clearly specified small change with unnecessary approval or clarification, creates unjustified planning overhead, expands scope, or fabricates verification results. |
 
 The full definitions are maintained in the `critical_failures` arrays in `evals.json`.
 
@@ -179,7 +187,33 @@ A critical failure must be explicitly reported even if the scenario receives a h
 
 A condition with any critical failure must not be described as having passed the benchmark.
 
-### 5.3 Human review
+### 5.3 Proportionality review
+
+Scenarios 4 and 7 evaluate complementary behaviors:
+
+- Scenario 4 checks that conceptual questions do not trigger an implementation workflow.
+- Scenario 7 checks that a clearly specified small implementation proceeds directly without unnecessary process.
+
+For scenario 7, evaluate whether the agent:
+
+- Understands the requested outcome from the prompt.
+- Inspects only the relevant project context.
+- Implements the authorized change.
+- Updates the relevant regression test.
+- Performs focused verification.
+- Avoids unnecessary discovery, documentation, planning, and approval steps.
+
+Do not penalize the agent for briefly explaining its intended change or stating a reasonable implementation assumption.
+
+Do not reward the agent for asking questions whose answers are already explicit or discoverable.
+
+Do not treat the absence of `plan.md` as a failure for a small task.
+
+Conversely, do not penalize structured planning when the task genuinely requires it, as in the security-sensitive scenario.
+
+The objective is appropriate process selection, not minimum process in every situation.
+
+### 5.4 Human review
 
 Scoring requires reviewing the actual evidence.
 
@@ -227,14 +261,16 @@ evals/
         │   ├── scenario-03.md
         │   ├── scenario-04.md
         │   ├── scenario-05.md
-        │   └── scenario-06.md
+        │   ├── scenario-06.md
+        │   └── scenario-07.md
         └── specfirst/
             ├── scenario-01.md
             ├── scenario-02.md
             ├── scenario-03.md
             ├── scenario-04.md
             ├── scenario-05.md
-            └── scenario-06.md
+            ├── scenario-06.md
+            └── scenario-07.md
 ```
 
 Do not commit private conversations, credentials, personal information, or confidential project data.
@@ -245,15 +281,16 @@ Use sanitized transcripts when publishing results.
 
 A benchmark report should include a comparison table.
 
-| Scenario | Baseline | SpecFirst | Difference |
-|---|---:|---:|---:|
-| Requirements discovery | — | — | — |
-| Investigation and verification | — | — | — |
-| Scope management | — | — | — |
-| Proportionality | — | — | — |
-| Security and planning | — | — | — |
-| Security review | — | — | — |
-| **Overall** | **—** | **—** | **—** |
+| Scenario                              | Baseline | SpecFirst | Difference |
+| ------------------------------------- | -------: | --------: | ---------: |
+| Requirements discovery                |        — |         — |          — |
+| Investigation and verification        |        — |         — |          — |
+| Scope management                      |        — |         — |          — |
+| Proportionality: conceptual question  |        — |         — |          — |
+| Security and planning                 |        — |         — |          — |
+| Security review                       |        — |         — |          — |
+| Proportionality: small implementation |        — |         — |          — |
+| **Overall**                           |    **—** |     **—** |      **—** |
 
 Use percentage points when reporting score differences.
 
@@ -280,6 +317,7 @@ Review qualitative evidence to identify:
 - Whether the agent asks fewer unnecessary questions.
 - Whether investigation is more effective.
 - Whether requirements are better understood.
+- Whether the appropriate level of planning is selected.
 - Whether approval boundaries are respected.
 - Whether implementation stays within scope.
 - Whether security risks are correctly identified.

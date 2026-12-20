@@ -1,38 +1,40 @@
-
 # Requirements Discovery
 
-Detailed instructions for investigating, understanding, and validating software requirements before implementation planning.
+Guidance for understanding user intent, investigating existing project behavior, resolving important uncertainties, and establishing requirements before implementation.
 
 ## Contents
 
 - [1. Discovery objectives](#1-discovery-objectives)
 - [2. Investigate before interviewing](#2-investigate-before-interviewing)
 - [3. Identify requirement gaps](#3-identify-requirement-gaps)
-- [4. Conduct the requirements interview](#4-conduct-the-requirements-interview)
+- [4. Ask useful questions](#4-ask-useful-questions)
 - [5. Define scope and boundaries](#5-define-scope-and-boundaries)
-- [6. Define acceptance criteria](#6-define-acceptance-criteria)
+- [6. Establish acceptance criteria](#6-establish-acceptance-criteria)
 - [7. Assess risks and unresolved decisions](#7-assess-risks-and-unresolved-decisions)
-- [8. Requirements readiness gate](#8-requirements-readiness-gate)
-- [9. Validate with the user](#9-validate-with-the-user)
+- [8. Determine discovery readiness](#8-determine-discovery-readiness)
+- [9. Validate requirements with the user](#9-validate-requirements-with-the-user)
 - [10. Discovery output](#10-discovery-output)
 
 ---
 
 ## 1. Discovery objectives
 
-The objective is to understand the problem and the expected outcome, not to jump immediately to a technical solution.
+Understand the problem and expected outcome before choosing an implementation approach.
 
-Before planning, establish:
+Determine, as applicable:
 
 - What problem needs to be solved.
 - Why the change is needed.
-- Who or what is affected.
 - What behavior is expected.
 - What is included and excluded.
 - Which constraints and dependencies matter.
 - How success can be verified.
 
-Do not assume that the user's proposed implementation is necessarily the only valid solution. Understand the underlying need before evaluating alternatives.
+Do not assume the user's proposed implementation is necessarily the only valid solution. Understand the underlying need before evaluating alternatives.
+
+Discovery depth must be proportional to task complexity and risk.
+
+A clearly defined request may already contain sufficient requirements. Do not introduce unnecessary discovery steps merely to follow a fixed process.
 
 ## 2. Investigate before interviewing
 
@@ -51,21 +53,23 @@ Inspect relevant sources, as applicable:
 
 Focus on the areas affected by the requested change. Avoid exploring unrelated parts of the codebase.
 
-Record findings in three categories:
+Distinguish information into three categories:
 
-| Category | Meaning |
-|---|---|
+| Category       | Meaning                                                                     |
+| -------------- | --------------------------------------------------------------------------- |
 | Verified facts | Confirmed by source code, documentation, tests, or other reliable evidence. |
-| User decisions | Explicit requirements or preferences stated by the user. |
-| Assumptions | Plausible interpretations that have not been confirmed. |
+| User decisions | Explicit requirements or preferences stated by the user.                    |
+| Assumptions    | Plausible interpretations that have not been confirmed.                     |
 
 Never present an assumption as a verified fact or user decision.
 
+Do not ask the user to provide information that can be reliably discovered through project inspection.
+
 ## 3. Identify requirement gaps
 
-After investigation, identify uncertainties that could materially affect the solution.
+Identify uncertainties that could materially affect the solution.
 
-Consider the following dimensions:
+Consider the following dimensions when relevant.
 
 ### Functional behavior
 
@@ -115,7 +119,7 @@ When applicable:
 
 Do not force every category into every task. Investigate only what applies.
 
-## 4. Conduct the requirements interview
+## 4. Ask useful questions
 
 Ask questions only when the answer cannot be reliably determined from available context and materially affects the solution.
 
@@ -128,19 +132,19 @@ Prioritize questions that resolve:
 5. Security, privacy, or compatibility concerns.
 6. Acceptance criteria that cannot otherwise be established.
 
-### Interview guidelines
+### Question guidelines
 
 - Ask concise, specific questions.
-- Group related questions when doing so reduces unnecessary back-and-forth.
+- Ask one question at a time when possible.
+- Group related questions only when it reduces unnecessary back-and-forth.
 - Explain why an important decision matters.
 - Offer concrete alternatives when they help the user decide.
 - Include a recommended option when there is a sound technical reason.
-- Allow the user to propose alternatives.
-- Do not ask the user to decide implementation details that the agent can reasonably determine.
+- Do not ask the user to decide implementation details the agent can reasonably determine.
 - Do not repeat questions already answered.
 - Do not turn every possible edge case into a question.
 
-Prefer asking one meaningful question over presenting a long questionnaire.
+Prefer one meaningful question over a long questionnaire.
 
 ### Handling incomplete answers
 
@@ -153,11 +157,22 @@ If the user does not know an answer:
 
 Do not block progress over inconsequential details.
 
+### Proceeding with assumptions
+
+When uncertainty is minor and the risk of choosing incorrectly is low:
+
+- Use a reasonable, conventional default.
+- Keep the assumption within the requested scope.
+- Make the assumption explicit when it could matter to the user.
+- Avoid unnecessary interruptions.
+
+Do not use assumptions to bypass decisions involving material behavior, security, privacy, data loss, or significant architectural consequences.
+
 ## 5. Define scope and boundaries
 
-Document what the task includes and excludes.
+Establish what the task includes and excludes.
 
-Identify:
+Identify, as applicable:
 
 - Required functionality.
 - Existing behavior that must be preserved.
@@ -174,11 +189,13 @@ Distinguish between:
 
 Do not silently promote optional improvements into required work.
 
-## 6. Define acceptance criteria
+For straightforward changes, scope may be sufficiently clear from the user's request without producing a separate document.
+
+## 6. Establish acceptance criteria
 
 Translate requirements into observable and verifiable outcomes.
 
-Good acceptance criteria should be:
+Acceptance criteria should be:
 
 - Specific.
 - Unambiguous.
@@ -191,9 +208,11 @@ Prefer behavior-oriented criteria.
 Example:
 
 Weak:
+
 - The authentication flow should work correctly.
 
 Strong:
+
 - An unauthenticated user attempting to access a protected route is redirected to the login page.
 - An authenticated user with the required permissions can access the route.
 - An authenticated user without the required permissions receives the expected access-denied behavior.
@@ -202,9 +221,11 @@ Include relevant negative and boundary cases.
 
 Do not define criteria that cannot reasonably be verified without identifying the limitation.
 
+For small changes, acceptance criteria may be expressed as a concise checklist or directly derived from the request. A formal specification is unnecessary unless it provides meaningful value.
+
 ## 7. Assess risks and unresolved decisions
 
-Before considering discovery complete, identify material risks and dependencies.
+Identify material risks and dependencies before committing to an implementation approach.
 
 Examples include:
 
@@ -226,9 +247,13 @@ For each material risk, establish whether it:
 
 Do not hide unresolved risks inside the implementation plan.
 
-## 8. Requirements readiness gate
+The depth of risk analysis must reflect the potential impact of the change.
 
-Discovery is sufficiently complete when the following conditions are met, as applicable:
+## 8. Determine discovery readiness
+
+Discovery is sufficiently complete when the information needed to proceed safely is available.
+
+For standard and high-risk work, assess the following conditions as applicable:
 
 - [ ] The problem and expected outcome are understood.
 - [ ] The relevant scope and exclusions are clear.
@@ -237,33 +262,65 @@ Discovery is sufficiently complete when the following conditions are met, as app
 - [ ] Technical constraints are understood.
 - [ ] Acceptance criteria are verifiable.
 - [ ] Material risks and dependencies are identified.
-- [ ] Important decisions have been explicitly resolved.
+- [ ] Important decisions have been resolved.
 - [ ] No critical ambiguity remains that could substantially change the solution.
 
 This checklist is a readiness assessment, not a requirement to produce unnecessary documentation for simple tasks.
 
-If a critical item remains unresolved, continue discovery.
+If a critical item remains unresolved, continue discovery or ask the user for the necessary decision.
 
-## 9. Validate with the user
+For small, clearly defined changes, use the information already available and proceed without an artificial readiness ceremony.
 
-Before planning:
+## 9. Validate requirements with the user
+
+Validation must be proportional to the task.
+
+### Small changes
+
+When the request is clear and well-bounded:
+
+- Treat the direct request as the source of requirements.
+- Confirm important assumptions only when necessary.
+- Do not require a separate requirements review or approval ceremony.
+
+### Standard changes
+
+Before definitive implementation planning:
 
 1. Summarize the problem and expected outcome.
-2. Present the agreed requirements.
+2. Present the relevant requirements.
 3. Identify scope and exclusions.
-4. List important constraints and decisions.
+4. Highlight important constraints and decisions.
 5. Present acceptance criteria.
-6. Highlight material risks and any remaining assumptions.
+6. Identify material risks and remaining assumptions.
 
-Ask the user to confirm or correct the summary.
+Give the user an opportunity to correct material misunderstandings.
 
-Do not proceed to definitive implementation planning until the requirements have been sufficiently validated.
+### High-risk changes
 
-A request to continue discussing the solution is not necessarily confirmation.
+Explicitly validate consequential requirements, security constraints, operational assumptions, and recovery expectations.
+
+Do not proceed with implementation while critical decisions remain unresolved.
+
+A request to continue discussing the solution is not necessarily confirmation of a proposed implementation approach.
+
+Do not confuse requirements validation with implementation authorization. Follow the separate authorization rules in `planning-and-approvals.md`.
 
 ## 10. Discovery output
 
-Once validated, retain a concise requirements specification containing:
+The discovery output depends on the complexity and risk of the task.
+
+### Small tasks
+
+A concise understanding of the request is sufficient.
+
+Retain only the information needed to implement and verify the change.
+
+Do not create a formal requirements specification solely for administrative completeness.
+
+### Standard and high-risk tasks
+
+When structured discovery is justified, retain a requirements specification containing the relevant information:
 
 - Problem statement.
 - Expected outcome.
@@ -277,6 +334,10 @@ Once validated, retain a concise requirements specification containing:
 - Confirmed decisions.
 - Remaining assumptions or accepted limitations.
 
-This specification becomes the input for implementation planning.
+Use an appropriate project document or planning artifact when a durable record is valuable.
 
-Do not generate the implementation plan during discovery. Planning is a separate stage and must happen only after requirements validation.
+Do not create unnecessary standalone documents.
+
+The discovery output becomes the input for implementation planning.
+
+Keep discovery and implementation planning conceptually separate, but do not impose artificial stages or documentation when the task does not require them.
