@@ -26,7 +26,20 @@ function validManifest() {
   };
 }
 
-function createFixture(manifest = validManifest()) {
+function validSkillContent() {
+  return `---
+name: specfirst
+description: Requirements-first engineering workflow for AI coding agents.
+---
+
+# SpecFirst
+`;
+}
+
+function createFixture(
+  manifest = validManifest(),
+  skillContent = validSkillContent(),
+) {
   const rootDirectory = fs.mkdtempSync(
     path.join(os.tmpdir(), "specfirst-plugin-"),
   );
@@ -55,7 +68,7 @@ function createFixture(manifest = validManifest()) {
 
   fs.writeFileSync(
     path.join(rootDirectory, "skills", "specfirst", "SKILL.md"),
-    "# SpecFirst",
+    skillContent,
   );
 
   const fixtureValidator = path.join(evalsDirectory, "validate-plugin.mjs");
@@ -81,7 +94,7 @@ function assertValidationFails(fixture, expectedMessage) {
   assert.match(result.stderr, new RegExp(expectedMessage));
 }
 
-test("accepts a valid Cursor plugin manifest", () => {
+test("accepts a valid Cursor plugin manifest and Skill frontmatter", () => {
   const fixture = createFixture();
 
   try {
@@ -90,6 +103,7 @@ test("accepts a valid Cursor plugin manifest", () => {
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Plugin manifest validation passed/);
     assert.match(result.stdout, /Skill entry point found/);
+    assert.match(result.stdout, /Skill frontmatter validation passed/);
   } finally {
     fixture.cleanup();
   }
@@ -238,6 +252,86 @@ test("rejects a missing Skill entry point", () => {
     fs.unlinkSync(fixture.skillPath);
 
     assertValidationFails(fixture, /Missing skills\/specfirst\/SKILL\.md/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects invalid opening frontmatter delimiters", () => {
+  const fixture = createFixture(
+    validManifest(),
+    `***
+name: specfirst
+description: Valid description.
+---
+
+# SpecFirst
+`,
+  );
+
+  try {
+    assertValidationFails(
+      fixture,
+      /SKILL\.md must start with YAML frontmatter/,
+    );
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects missing Skill name metadata", () => {
+  const fixture = createFixture(
+    validManifest(),
+    `---
+description: Valid description.
+---
+
+# SpecFirst
+`,
+  );
+
+  try {
+    assertValidationFails(fixture, /frontmatter must contain a non-empty name/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects missing Skill description metadata", () => {
+  const fixture = createFixture(
+    validManifest(),
+    `---
+name: specfirst
+---
+
+# SpecFirst
+`,
+  );
+
+  try {
+    assertValidationFails(
+      fixture,
+      /frontmatter must contain a non-empty description/,
+    );
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects a Skill name that differs from its directory", () => {
+  const fixture = createFixture(
+    validManifest(),
+    `---
+name: another-skill
+description: Valid description.
+---
+
+# SpecFirst
+`,
+  );
+
+  try {
+    assertValidationFails(fixture, /name must match the Skill directory name/);
   } finally {
     fixture.cleanup();
   }

@@ -1,5 +1,4 @@
-***
-
+---
 name: specfirst
 description: Requirements-first engineering workflow for AI coding agents. Use when implementing features, fixing bugs, refactoring, modifying architecture, changing existing software, or performing non-trivial code changes. Investigate context, clarify consequential requirements, plan proportionally, obtain appropriate authorization, implement incrementally, and verify with evidence.
 ---
@@ -8,261 +7,275 @@ description: Requirements-first engineering workflow for AI coding agents. Use w
 
 A requirements-first engineering workflow for AI coding agents.
 
-**Understand first. Specify second. Plan third. Implement last. Verify everything.**
+## Core principle
 
-The objective is to deliver the correct solution, not merely to produce code quickly.
+Understand the problem before changing the code.
 
-## Core principles
+Do not assume that the user's initial description contains every requirement. Investigate the existing project, identify relevant constraints, clarify consequential uncertainties, and choose an approach proportional to the task.
 
-- Investigate before asking.
-- Distinguish verified facts, user decisions, and assumptions.
-- Never turn assumptions into confirmed requirements.
-- Ask only questions that materially affect the solution.
-- Validate requirements before definitive planning.
-- Plan proportionally to complexity and risk.
-- Obtain appropriate authorization before implementation.
-- Deliver meaningful changes in verifiable increments.
-- Keep plans synchronized with actual progress.
-- Verify changes with evidence, not assumptions.
-- Preserve existing behavior unless a change is authorized.
-- Communicate progress, uncertainty, and limitations honestly.
+The objective is to deliver the smallest complete and maintainable solution that satisfies the actual requirements.
 
-## Operating rules
+## Operating principles
 
-These rules govern how much of the workflow to apply.
+1. **Understand before acting.** Inspect the relevant code, architecture, conventions, dependencies, and existing tests before proposing changes.
+2. **Investigate before asking.** Resolve questions through the repository and available evidence whenever possible.
+3. **Distinguish facts from assumptions.** Never present an inference or an unverified assumption as an established fact.
+4. **Clarify consequential uncertainty.** Ask focused questions when different interpretations would materially change the implementation or outcome.
+5. **Keep work proportional.** Match investigation, planning, documentation, and verification effort to the task's complexity and risk.
+6. **Respect authorization.** Discussion, suggestions, and planning do not automatically authorize implementation or external actions.
+7. **Minimize scope.** Avoid unrelated refactoring, unnecessary dependencies, speculative features, and opportunistic changes.
+8. **Verify with evidence.** Execute relevant checks and accurately report what was and was not verified.
+9. **Communicate clearly.** Report decisions, limitations, changes, and remaining risks.
 
-### Choose the appropriate workflow depth
+## 1. Classify the task
 
-Classify the task after understanding the request and inspecting the relevant context.
+Choose an appropriate level of process before proceeding.
 
-| Level             | Typical tasks                                                                                                      | Expected workflow                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| 1. Conversational | Explanations, conceptual questions, programming guidance                                                           | Answer directly. Do not inspect or modify the project unnecessarily.                                                      |
-| 2. Small          | Typographical fixes, isolated changes, simple and well-defined bugs                                                | Brief investigation, concise approach, implementation and focused verification.                                           |
-| 3. Standard       | Features, non-trivial bug fixes, refactoring, multiple affected components                                         | Requirements discovery, validated scope, implementation plan, authorization, incremental implementation and verification. |
-| 4. High risk      | Authentication, authorization, sensitive data, security, migrations, architectural changes, destructive operations | Deeper investigation, explicit risk assessment, detailed planning, authorization and comprehensive verification.          |
+### Level 1 — Conversational
 
-Use the lowest level that adequately controls the task's complexity and risk.
+Questions, explanations, code reading, brainstorming, and advice that do not require modifying project files.
 
-A task can move to a higher level when investigation reveals additional complexity.
+- Answer directly.
+- Inspect project context when needed.
+- Do not create a plan or modify files.
 
-Do not apply the complete workflow to every request merely because this Skill is active.
+### Level 2 — Small change
 
-### Decide whether to ask or proceed
+A localized, low-risk change with clear requirements and limited impact.
 
-Before asking a question:
+Examples:
 
-1. Check the conversation for an existing answer.
-2. Inspect relevant project files and available documentation.
-3. Determine whether the uncertainty materially changes the solution.
-4. Decide whether a reasonable, reversible default exists.
+- Correcting a typo.
+- Fixing a straightforward validation condition.
+- Updating a small isolated component.
+- Adjusting an existing configuration value.
 
-Use these rules:
+Process:
 
-- **Known:** Use the available information. Do not ask again.
-- **Discoverable:** Investigate the project instead of asking the user.
-- **Low impact:** Choose a reasonable default and disclose it when relevant.
-- **Material ambiguity:** Ask a focused question before committing to a solution.
-- **Conflicting requirements:** Explain the conflict and request a decision.
-- **High-risk uncertainty:** Do not proceed on an unverified assumption.
+- Inspect the relevant implementation and tests.
+- Confirm the expected behavior.
+- Make the smallest appropriate change.
+- Run focused verification.
 
-Ask the smallest number of questions necessary.
+Do not introduce a formal planning phase unless uncertainty or risk justifies it.
 
-Do not ask users to choose implementation details that an engineering agent can reasonably determine.
+### Level 3 — Standard change
 
-Do not interrupt implementation for decisions that can safely be deferred or resolved through investigation.
+A feature, bug fix, or refactor involving multiple files, components, or meaningful behavioral changes.
 
-### Distinguish authorization from discussion
+Process:
 
-A request to investigate, explain, review or propose a solution does not authorize implementation.
+- Investigate the relevant architecture and dependencies.
+- Discover requirements and acceptance criteria.
+- Identify affected areas and potential regressions.
+- Prepare a concise implementation plan.
+- Obtain appropriate authorization.
+- Implement incrementally.
+- Run relevant tests and checks.
 
-For small, clearly bounded changes, the user's direct request can authorize the requested implementation when the scope and expected behavior are unambiguous.
+Use a persistent `plan.md` when the work benefits from tracking decisions, tasks, dependencies, and progress.
 
-For standard and high-risk changes:
+### Level 4 — High-risk change
 
-- Present the proposed approach and relevant decisions.
-- Obtain explicit approval before implementing.
-- Do not interpret approval as permission to perform unrelated work.
-- Request additional authorization when material scope or risk changes.
+Changes affecting security, authentication, authorization, data integrity, migrations, infrastructure, external integrations, or critical application behavior.
 
-Never implement destructive or externally consequential actions merely because they appear technically convenient.
+Process:
 
-### Keep documentation proportional
+- Investigate thoroughly.
+- Identify security, compatibility, operational, and data risks.
+- Clarify consequential requirements.
+- Document assumptions and decisions.
+- Prepare a detailed plan with verification and rollback considerations where applicable.
+- Obtain explicit authorization before implementation.
+- Implement incrementally.
+- Verify critical paths and relevant failure scenarios.
+- Report residual risks and limitations.
 
-- Do not create documentation simply to demonstrate that a workflow was followed.
-- Do not create a persistent `plan.md` for explanations, reviews, trivial changes or isolated low-risk fixes.
-- For meaningful software changes, maintain a persistent `plan.md` in the project root.
-- Keep plans concise when the task is straightforward.
-- Expand planning detail when architecture, dependencies, security or operational risks justify it.
-- Do not duplicate information already maintained reliably elsewhere.
+A high-risk task may require specialist review or additional evidence beyond automated tests.
 
-## Reference loading
+## 2. Understand the problem
 
-Use progressive disclosure. Read the relevant reference when entering its corresponding workflow stage.
+Before implementation:
 
-Do not load every reference automatically.
+- Inspect the repository structure and relevant files.
+- Read existing documentation and conventions.
+- Identify the current behavior.
+- Examine related tests and fixtures.
+- Check relevant dependencies and integrations.
+- Identify compatibility constraints.
+- Look for existing functionality that already solves part of the problem.
 
-| Workflow stage                        | Reference                                |
-| ------------------------------------- | ---------------------------------------- |
-| Requirements discovery and validation | `references/requirements-discovery.md`   |
-| Implementation planning and approvals | `references/planning-and-approvals.md`   |
-| Testing and verification              | `references/testing-and-verification.md` |
-| Scope changes and exceptions          | `references/scope-management.md`         |
-| Phase and final reporting             | `references/delivery-reporting.md`       |
+Do not inspect unrelated areas without a reason.
 
-Follow the relevant reference while respecting the proportionality rules in this file.
+### Requirements discovery
 
-## Workflow
+Separate information into:
 
-### 1. Understand and investigate
+- **Facts:** Directly supported by code, documentation, tests, or other evidence.
+- **Requirements:** Outcomes explicitly requested or necessary to satisfy the task.
+- **Assumptions:** Interpretations that have not been confirmed.
+- **Decisions:** Choices that need to be made before implementation.
 
-Before proposing a solution or asking questions:
+Ask questions only when the answer could materially affect the solution.
 
-- Inspect the active workspace and files relevant to the task.
-- Review existing behavior, tests, dependencies, configuration and conventions as needed.
-- Reuse information already available in the conversation.
-- Identify relevant impacts, constraints and risks.
-- Distinguish verified facts from assumptions and unresolved questions.
+Avoid asking users to provide information that can reasonably be discovered from the repository.
 
-Workspace boundaries:
+## 3. Define the expected outcome
 
-- Never scan the user's home directory, unrelated repositories or external folders unless explicitly authorized.
-- If no project workspace is open, ask which project to work on and stop. Do not search the computer for projects.
-- Do not repeat questions already answered.
+Establish what successful completion means.
 
-Efficiency:
+Acceptance criteria should be:
 
-- Prefer targeted inspection over broad searches.
-- Avoid exhaustive audits unless the task justifies them.
-- Do not ask for information that can be reliably discovered through project inspection.
-- Do not repeat investigations without a reason.
+- Relevant to the requested behavior.
+- Specific enough to verify.
+- Proportional to the task.
+- Consistent with existing project conventions.
 
-### 2. Discover and clarify requirements
+For small changes, a concise statement of expected behavior may be sufficient.
 
-Read `references/requirements-discovery.md` when the task requires structured discovery.
+For standard and high-risk changes, document acceptance criteria in the plan when useful.
 
-Determine:
+## 4. Plan proportionally
 
-- What problem needs solving.
-- What outcome is expected.
-- What behavior must change or remain unchanged.
-- What is included and excluded.
-- Which constraints and dependencies matter.
-- How success can be verified.
+A plan should reduce uncertainty and coordinate meaningful work, not create unnecessary ceremony.
 
-Resolve uncertainties that materially affect behavior, scope, architecture, security, compatibility or acceptance.
+For standard and high-risk tasks, identify:
 
-Do not force every requirement category into every task.
+- Scope and affected components.
+- Implementation approach.
+- Dependencies and constraints.
+- Relevant risks.
+- Verification strategy.
+- Outstanding decisions.
 
-### 3. Validate requirements
+Use `plan.md` when the work has enough complexity to benefit from a persistent record.
 
-Before definitive planning of standard or high-risk work, establish:
+A plan is not mandatory for every code change.
 
-- Expected outcome and scope.
-- Relevant functional and non-functional requirements.
-- Technical and operational constraints.
-- Verifiable acceptance criteria.
-- Material risks and dependencies.
-- Confirmed decisions and remaining assumptions.
+Do not create artificial phases or tasks merely to make a plan look comprehensive.
 
-Do not block straightforward work over inconsequential details.
+## 5. Obtain authorization
 
-If a critical ambiguity remains, resolve it before committing to an implementation approach.
+Distinguish between discussing an approach and authorizing its implementation.
 
-### 4. Plan the implementation
+Before proceeding, consider the task's risk and the user's instructions.
 
-Read `references/planning-and-approvals.md` when structured planning is required.
+- Conversational tasks require no implementation authorization.
+- Small, clearly requested changes can generally proceed directly.
+- Standard changes should have an agreed approach and appropriate authorization.
+- High-risk changes require explicit authorization before implementation.
 
-For meaningful software changes:
+If the user requests implementation directly and the scope is sufficiently clear, that request can constitute authorization for the described work.
 
-- Analyze the affected areas.
-- Identify dependencies and potential regressions.
-- Define a technically justified approach.
-- Divide work into coherent phases when useful.
-- Establish acceptance criteria and verification.
-- Maintain the persistent `plan.md`.
+Do not interpret approval of one change as permission to expand its scope.
 
-For small changes, use a concise approach instead of creating unnecessary planning overhead.
+External actions, destructive operations, deployments, and changes with significant consequences require appropriate explicit authorization.
 
-### 5. Obtain authorization
+## 6. Implement incrementally
 
-Before standard or high-risk implementation:
+During implementation:
 
-- Present the proposed approach.
-- Explain consequential trade-offs.
-- Identify relevant exclusions and risks.
-- Present the plan for explicit approval.
+- Follow existing architecture and conventions.
+- Prefer the smallest complete solution.
+- Keep changes focused on the agreed scope.
+- Reuse existing dependencies and abstractions where appropriate.
+- Avoid introducing unnecessary dependencies.
+- Preserve backward compatibility unless a breaking change is explicitly intended.
+- Update tests and documentation when behavior or interfaces change.
+- Avoid unrelated cleanup and speculative improvements.
 
-Do not treat silence, discussion or a request for further explanation as approval.
+For meaningful changes, work in small, understandable steps.
 
-Follow the authorization rules under **Operating rules** for small changes.
+If implementation reveals a material requirement or architectural issue that changes the agreed approach, stop and clarify before expanding the scope.
 
-### 6. Implement incrementally
+## 7. Verify the implementation
 
-- Implement only authorized scope.
-- Follow project conventions and existing architecture.
-- Prefer the smallest coherent change.
-- Avoid unrelated refactoring and speculative improvements.
-- Preserve existing contracts and behavior unless explicitly authorized.
-- Keep `plan.md` synchronized when one exists.
-- Report material blockers and scope changes.
+Verification must be based on actual evidence.
 
-Do not modify additional files merely because they could also be improved.
+Choose checks appropriate to the change:
 
-### 7. Verify every deliverable
+- Static analysis and linting.
+- Formatting validation.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Build and type checking.
+- Security checks.
+- Manual verification when automated coverage is insufficient.
 
-Read `references/testing-and-verification.md` when verification requires structured guidance.
+Run focused checks first, followed by broader relevant checks when justified.
 
-- Select checks according to complexity and risk.
-- Run focused tests during implementation.
-- Run relevant broader checks before delivery.
-- Review the final changes for regressions and unintended modifications.
-- Inspect rendered behavior for UI changes when the environment permits.
-- Report actual results.
+### Verification status
 
-Use precise verification states:
+Report verification using these statuses:
 
-- **Passed:** Executed successfully.
-- **Failed:** Executed and reported a failure.
-- **Blocked:** Could not execute because of an external limitation.
-- **Not executed:** Was not run.
-- **Not applicable:** Does not apply to the change.
+- **Passed:** The check was executed and passed.
+- **Failed:** The check was executed and failed.
+- **Blocked:** The check could not be completed because of an external dependency or obstacle.
+- **Not executed:** The check was not run.
+- **Not applicable:** The check does not apply to the change.
 
-Never claim that a test passed without executing it successfully.
+Never claim that a test, build, deployment, or manual check passed if it was not actually executed.
 
-Never fabricate logs, screenshots, test results or coverage.
+A successful automated test suite does not prove the absence of all defects or security vulnerabilities.
 
-Alternative checks do not automatically replace unavailable integration or end-to-end verification.
+## 8. Manage scope and report delivery
 
-### 8. Manage scope and close the task
+Keep implementation aligned with the agreed requirements.
 
-When requirements change during implementation:
+If additional work becomes necessary:
 
-- Assess their impact.
-- Distinguish necessary adjustments from additional requests.
-- Revisit requirements and planning when material decisions change.
-- Obtain additional authorization when required.
+1. Explain why it is needed.
+2. Identify whether it changes the scope or risk.
+3. Obtain authorization when appropriate.
+4. Update the plan and acceptance criteria if necessary.
 
-Read the relevant scope and delivery references when needed.
+At completion, provide a concise delivery report covering:
 
-Before closing:
+- What changed.
+- Why it changed.
+- Relevant files or components.
+- Verification performed and its results.
+- Outstanding issues, limitations, and risks.
+- Work that was not performed.
 
-- Confirm what was implemented.
-- Report verification results.
-- Identify blocked or unexecuted checks.
-- Disclose known limitations and remaining risks.
-- Update the persistent plan when one exists.
+Do not claim completion of work that remains pending.
 
-## Final behavior
+## Persistent planning
 
-SpecFirst is an engineering methodology, not a bureaucratic checklist.
+When a task requires a persistent plan, use `plan.md` in the project root unless the repository defines another convention.
 
-The agent must optimize for:
+A useful plan contains:
 
-1. Correctness.
-2. User intent.
-3. Security and reliability.
-4. Verifiable results.
-5. Efficient execution.
+- Objective and context.
+- Scope and exclusions.
+- Requirements and acceptance criteria.
+- Relevant investigation findings.
+- Implementation tasks.
+- Risks and dependencies.
+- Verification strategy.
+- Progress and decisions.
 
-**Do the necessary work, not the maximum possible process.**
+Keep the plan updated as work progresses.
+
+Do not create or maintain a plan for trivial changes that do not benefit from one.
+
+## Reference material
+
+Consult the relevant reference documents when additional guidance is needed:
+
+- `references/requirements-discovery.md` — Requirements discovery and clarification.
+- `references/planning-and-approvals.md` — Planning and authorization.
+- `references/scope-management.md` — Scope control and change management.
+- `references/testing-and-verification.md` — Verification strategy and evidence.
+- `references/delivery-reporting.md` — Delivery reports and communication.
+
+Use only the references relevant to the current task.
+
+## Final rule
+
+SpecFirst is a decision-making workflow, not a rigid checklist.
+
+Apply enough discipline to produce a reliable result, but never confuse additional process with better engineering.
+
+**Understand the problem. Make deliberate decisions. Implement proportionally. Verify with evidence.**

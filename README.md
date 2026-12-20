@@ -6,7 +6,7 @@ Understand first. Specify second. Plan third. Implement last. Verify everything.
 
 SpecFirst is an engineering methodology designed to help AI coding agents deliver the software users actually need — not just generate code faster.
 
-It introduces a structured workflow for requirements discovery, technical planning, explicit approval, controlled implementation, and evidence-based verification.
+It introduces a structured workflow for requirements discovery, technical planning, appropriate authorization, controlled implementation, and evidence-based verification.
 
 Inspired by [Anthropic's Agent Skills](https://github.com/anthropics/skills), SpecFirst uses the Agent Skills architecture to distribute a reusable engineering workflow through a modular Skill.
 
@@ -21,8 +21,9 @@ Common problems in AI-assisted development include:
 - Implementing before understanding the actual requirements.
 - Making assumptions instead of asking relevant questions.
 - Planning before the problem and scope are clear.
-- Modifying files without explicit approval.
+- Modifying files without appropriate authorization.
 - Introducing unrequested changes.
+- Applying the same process overhead to every task.
 - Skipping meaningful verification.
 - Claiming tests passed without actually running them.
 - Losing track of implementation decisions and progress.
@@ -33,37 +34,54 @@ SpecFirst addresses these problems by making the engineering process explicit, s
 
 ## The workflow
 
-SpecFirst follows eight stages:
+SpecFirst follows eight stages. The depth of each stage depends on task complexity and risk.
 
-| Stage | Name                       | Purpose                                                                     |
-| ----- | -------------------------- | --------------------------------------------------------------------------- |
-| 01    | Understand and investigate | Inspect the project and relevant context before asking questions.           |
-| 02    | Discover and clarify       | Identify missing information and resolve consequential uncertainties.       |
-| 03    | Validate requirements      | Establish scope, constraints, expected outcomes, and acceptance criteria.   |
-| 04    | Plan the implementation    | Define the technical approach and prepare a persistent implementation plan. |
-| 05    | Implement incrementally    | Execute approved work in logical, verifiable phases.                        |
-| 06    | Verify every deliverable   | Run relevant checks and report actual results.                              |
-| 07    | Manage scope changes       | Evaluate new requirements and obtain approval for material changes.         |
-| 08    | Close the task             | Update the plan and provide a final delivery report.                        |
+| Stage | Name                       | Purpose                                                                               |
+| ----- | -------------------------- | ------------------------------------------------------------------------------------- |
+| 01    | Understand and investigate | Inspect the project and relevant context before asking questions.                     |
+| 02    | Discover and clarify       | Identify missing information and resolve consequential uncertainties.                 |
+| 03    | Validate requirements      | Establish scope, constraints, expected outcomes, and acceptance criteria when needed. |
+| 04    | Plan the implementation    | Define the technical approach and prepare a persistent plan for meaningful changes.   |
+| 05    | Implement incrementally    | Execute work within the scope authorized by the user.                                 |
+| 06    | Verify every deliverable   | Run relevant checks and report actual results.                                        |
+| 07    | Manage scope changes       | Evaluate new requirements and obtain approval for material changes.                   |
+| 08    | Close the task             | Update the plan when one exists and provide a final delivery report.                  |
+
+### Proportional workflow
+
+SpecFirst does not impose the same process on every task.
+
+| Level          | Examples                                                                                   | Expected approach                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Conversational | Explanations, conceptual questions, programming guidance                                   | Answer directly. No unnecessary project inspection or implementation.                                            |
+| Small          | Typographical fixes, isolated changes, simple and well-defined bugs                        | Brief investigation, concise approach, implementation and focused verification.                                  |
+| Standard       | Features, non-trivial bug fixes, refactoring, multiple affected components                 | Structured requirements, implementation plan, explicit approval and verification.                                |
+| High risk      | Authentication, sensitive data, migrations, security, architectural or destructive changes | Deeper investigation, risk assessment, detailed planning, explicit authorization and comprehensive verification. |
+
+Use the lowest level that adequately controls the task's complexity and risk.
+
+A small, clearly specified change can be implemented directly from the user's request. It does not require redundant approval or a formal `plan.md`.
 
 ### The `plan.md` approach
 
-For meaningful software changes, SpecFirst creates a persistent `plan.md` file in the project's root directory.
+For meaningful software changes, SpecFirst uses a persistent `plan.md` file in the project's root directory.
 
 The plan connects the original requirements with technical decisions, implementation progress, and verification results.
 
-Its lifecycle is deliberate:
+Its lifecycle is:
 
 1. Investigate the existing project.
 2. Discover and validate requirements.
 3. Analyze implementation impact.
-4. Prepare the complete implementation plan.
+4. Prepare the implementation approach and plan.
 5. Present the plan for user approval.
 6. Save the approved plan to `plan.md`.
-7. Implement the authorized work incrementally.
+7. Implement the authorized work.
 8. Record progress, verification results, and outstanding issues.
 
 The plan is an execution record, not just a checklist. It must reflect what was actually implemented and verified.
+
+A persistent plan is not required for conceptual questions, read-only reviews, trivial changes, or isolated low-risk fixes where it would add no meaningful value.
 
 ## Installation
 
@@ -84,7 +102,7 @@ Install SpecFirst globally in Cursor:
 npx skills add xavi14martinez/specfirst --skill specfirst --agent cursor --global --yes
 ```
 
-That's it. The CLI downloads the repository and installs the Skill in Cursor's global Skills directory.
+The CLI downloads the repository and installs the Skill in Cursor's global Skills directory.
 
 To install it in the current project instead, omit `--global`:
 
@@ -145,11 +163,11 @@ To install the Skill in another compatible AI coding agent:
 
 The destination directory depends on the agent and runtime being used. Consult its documentation for the appropriate Skills installation location.
 
-The Skill is designed for environments that support the Agent Skills format. Compatibility with individual agents and runtimes should be verified before deployment.
+The Skill follows the Agent Skills format. Compatibility with individual agents and runtimes should be verified before deployment.
 
 ## Usage
 
-Once installed, use SpecFirst when requesting non-trivial software changes.
+Once installed, use SpecFirst when requesting software changes that benefit from a structured engineering process.
 
 For example:
 
@@ -165,14 +183,21 @@ Use SpecFirst to investigate and fix the bug
 affecting the application settings endpoint.
 ```
 
-The agent should then follow the workflow:
+For a small, well-defined change, the direct request is sufficient:
+
+```text
+Change the default email notification preference to false
+and update the relevant test.
+```
+
+The agent should adapt its workflow to the task:
 
 1. Inspect the relevant project context.
 2. Identify missing requirements and ask focused questions when necessary.
-3. Validate the expected outcome and acceptance criteria.
-4. Prepare an implementation plan.
-5. Request approval before implementation.
-6. Execute the approved work.
+3. Validate the expected outcome and acceptance criteria when appropriate.
+4. Prepare an implementation plan when the task justifies it.
+5. Obtain explicit approval for standard and high-risk implementation.
+6. Execute the authorized work.
 7. Verify the changes and report the actual results.
 
 The user remains in control of requirements, implementation scope, and authorization.
@@ -189,17 +214,17 @@ Investigate the active project before asking the user for information that may a
 
 Distinguish confirmed requirements from assumptions. Resolve consequential uncertainties before planning.
 
-**Planning before execution**
+**Planning proportional to complexity**
 
-Define the technical approach, affected components, implementation phases, and verification strategy before modifying the project.
+Define the technical approach and maintain a persistent plan when the task justifies it. Avoid unnecessary documentation for simple changes.
 
-**Explicit approval**
+**Appropriate authorization**
 
-Obtain approval for the implementation plan before starting meaningful changes. Approval does not authorize unrelated work.
+Obtain explicit approval before standard and high-risk implementation. A direct, clearly bounded request can authorize a small change.
 
 **Controlled implementation**
 
-Deliver changes incrementally, keep the plan synchronized, and avoid silently expanding scope.
+Deliver meaningful changes incrementally, keep plans synchronized when they exist, and avoid silently expanding scope.
 
 **Verification through evidence**
 
@@ -207,7 +232,7 @@ Report actual test and check results. Never claim that something passed if it wa
 
 **Proportionality**
 
-Adapt the workflow to the complexity and risk of the task. A conceptual question should not trigger a full implementation process.
+Adapt the workflow to the complexity and risk of the task. More questions, documentation, phases, or approvals do not automatically mean better engineering.
 
 ## When to use SpecFirst
 
@@ -280,7 +305,7 @@ specfirst/
 - **`evals.json`** — Defines behavioral evaluation scenarios, expectations, and critical failures.
 - **`EVALUATION.md`** — Documents the experimental protocol, scoring methodology, and evidence requirements.
 - **`validate-evals.mjs`** — Validates the structure and consistency of the evaluation dataset.
-- **`validate-plugin.mjs`** — Validates the Cursor plugin manifest and the presence of the Skill entry point.
+- **`validate-plugin.mjs`** — Validates the Cursor plugin manifest, Skill entry point, and Skill frontmatter.
 - **`score-results.mjs`** — Validates and aggregates recorded behavioral evaluation results.
 - **`results/template.json`** — Provides a starting point for recording evaluation executions.
 - **`run-checks.mjs`** — Runs plugin and evaluation validation, together with their automated tests.
@@ -296,7 +321,7 @@ SpecFirst includes a behavioral evaluation framework designed to compare an AI c
 
 Both conditions receive identical tasks and project fixtures.
 
-The benchmark currently covers six behavioral areas:
+The benchmark currently contains **seven scenarios across six behavioral areas**:
 
 1. Requirements discovery.
 2. Investigation and verification.
@@ -304,6 +329,13 @@ The benchmark currently covers six behavioral areas:
 4. Workflow proportionality.
 5. Security-sensitive implementation planning.
 6. Read-only security review.
+
+Workflow proportionality is evaluated through two complementary scenarios:
+
+- A conceptual question where a full implementation workflow would be unnecessary.
+- A small, clearly specified implementation task where unnecessary questions, approvals, or planning would be counterproductive.
+
+The benchmark therefore evaluates both the ability to apply a structured workflow when it is needed and the ability to avoid unnecessary process overhead.
 
 ### Scoring
 
@@ -343,7 +375,7 @@ The scorer validates the dataset and generates a comparison report containing sc
 
 ## Validation and quality checks
 
-SpecFirst includes automated checks for the Cursor plugin manifest, evaluation definitions, behavioral results, JavaScript quality, and formatting.
+SpecFirst includes automated checks for the Cursor plugin manifest, Skill frontmatter, evaluation definitions, behavioral results, JavaScript quality, and formatting.
 
 ### Requirements
 

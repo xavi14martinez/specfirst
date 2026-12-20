@@ -32,6 +32,35 @@ function isValidUrl(value) {
   }
 }
 
+function validateSkillFrontmatter() {
+  if (!fs.existsSync(skillPath)) {
+    fail("Missing skills/specfirst/SKILL.md.");
+    return;
+  }
+
+  const content = fs.readFileSync(skillPath, "utf8");
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+
+  if (!match) {
+    fail("SKILL.md must start with YAML frontmatter delimited by ---.");
+    return;
+  }
+
+  const frontmatter = match[1];
+  const nameMatch = frontmatter.match(/^name:\s*(.*?)\s*$/m);
+  const descriptionMatch = frontmatter.match(/^description:\s*(.*?)\s*$/m);
+
+  if (!nameMatch || !isNonEmptyString(nameMatch[1])) {
+    fail("SKILL.md frontmatter must contain a non-empty name.");
+  } else if (nameMatch[1].trim() !== "specfirst") {
+    fail('SKILL.md name must match the Skill directory name "specfirst".');
+  }
+
+  if (!descriptionMatch || !isNonEmptyString(descriptionMatch[1])) {
+    fail("SKILL.md frontmatter must contain a non-empty description.");
+  }
+}
+
 console.log("SpecFirst Cursor Plugin Validator");
 console.log("--------------------------------");
 
@@ -129,9 +158,7 @@ if (!fs.existsSync(manifestPath)) {
   }
 }
 
-if (!fs.existsSync(skillPath)) {
-  fail("Missing skills/specfirst/SKILL.md.");
-}
+validateSkillFrontmatter();
 
 if (errors.length > 0) {
   console.error("\nValidation failed:");
@@ -144,4 +171,5 @@ if (errors.length > 0) {
 } else {
   console.log("Plugin manifest validation passed.");
   console.log("SpecFirst Skill entry point found.");
+  console.log("Skill frontmatter validation passed.");
 }

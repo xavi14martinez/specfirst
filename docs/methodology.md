@@ -12,7 +12,7 @@ The methodology focuses on a simple principle:
 
 Generating code is only one part of software engineering. Understanding the problem, validating requirements, managing scope, and verifying results are equally important.
 
-SpecFirst provides a repeatable process for these activities.
+SpecFirst provides a repeatable process for these activities without imposing unnecessary process overhead on simple tasks.
 
 ## 2. Design foundations
 
@@ -30,27 +30,29 @@ Investigation must remain targeted. Unrelated projects and external directories 
 
 A user request is not necessarily a complete specification.
 
-The agent must identify important uncertainties, clarify consequential decisions, and establish verifiable acceptance criteria.
+The agent must identify important uncertainties, clarify consequential decisions, and establish verifiable acceptance criteria when the task requires them.
 
 Assumptions must remain distinguishable from confirmed requirements.
 
-### 2.3 Planning before execution
+Simple, clearly specified changes should not be blocked by unnecessary discovery or formal requirements documentation.
 
-Implementation should follow an explicit, reviewed plan.
+### 2.3 Planning proportional to complexity
+
+Implementation should follow a technically justified approach.
 
 For meaningful software changes, SpecFirst uses a persistent `plan.md` document in the project root.
 
-The plan is created only after requirements have been validated and the implementation impact has been investigated.
+The plan is created only after the requirements have been sufficiently understood and the implementation impact has been investigated.
 
-The user reviews and approves the plan before it is saved and implementation begins.
+Small, isolated changes may use a concise implementation approach without creating a persistent plan.
 
 ### 2.4 Controlled implementation
 
-Work is divided into logical phases with clear deliverables.
+Work is limited to the scope authorized by the user.
 
-Approval defines the boundaries of authorized implementation.
+Meaningful work may be divided into logical phases with clear deliverables.
 
-Material changes to scope, architecture, or requirements require impact analysis and renewed approval.
+Material changes to scope, architecture, requirements, or risk require impact analysis and renewed authorization.
 
 ### 2.5 Verification through evidence
 
@@ -62,7 +64,7 @@ Unexecuted checks, failures, blockers, and limitations must remain visible.
 
 ## 3. The workflow
 
-SpecFirst follows eight stages.
+SpecFirst follows eight stages. The depth of each stage depends on task complexity and risk.
 
 ### Stage 1. Understand and investigate
 
@@ -78,11 +80,13 @@ Understand:
 
 Ask only for information that cannot be reliably discovered through investigation.
 
+Keep investigation proportional. A small change does not require an exhaustive audit.
+
 ### Stage 2. Discover and clarify requirements
 
 Determine the actual problem and expected outcome.
 
-Clarify relevant:
+When relevant, clarify:
 
 - Functional requirements.
 - Non-functional requirements.
@@ -93,11 +97,11 @@ Clarify relevant:
 
 Avoid unnecessary questionnaires and repeated questions.
 
+Use reasonable defaults for low-impact decisions when they are safe and reversible.
+
 ### Stage 3. Validate requirements
 
-Present a requirements summary to the user.
-
-Establish:
+For standard and high-risk work, establish:
 
 - Problem and expected outcome.
 - Included and excluded functionality.
@@ -106,6 +110,8 @@ Establish:
 - Important risks and unresolved decisions.
 
 Do not proceed to definitive planning while material requirements remain unresolved.
+
+For small, clearly specified changes, the request itself may provide sufficient requirements and acceptance criteria. Do not introduce a formal validation step when it adds no meaningful value.
 
 ### Stage 4. Plan the implementation
 
@@ -125,21 +131,25 @@ The document includes, as applicable:
 - Testing and verification strategy.
 - Risks and limitations.
 
-The agent presents the complete plan and waits for explicit approval.
+The agent presents the proposed plan and waits for explicit approval before standard or high-risk implementation.
 
-After approval, it creates or safely updates `plan.md` and verifies that the document reflects the approved work.
+For small changes, use a concise approach instead of creating unnecessary planning documentation.
 
 Existing plans must not be silently overwritten.
 
-### Stage 5. Implement incrementally
+### Stage 5. Implement within authorized scope
 
-Execute only authorized work.
+Execute only work authorized by the user.
 
-Each phase must have a clear objective and verifiable deliverables.
+For small, clearly bounded changes, the user's direct implementation request provides authorization when the expected behavior and scope are unambiguous.
 
-The agent updates `plan.md` as work progresses, distinguishing pending, in-progress, completed, and blocked phases.
+For standard and high-risk work, obtain explicit approval of the proposed approach before implementation.
 
-The default behavior is to complete one phase, report its results, and wait for authorization before starting the next.
+Each implementation phase should have a clear objective and verifiable deliverables when phases add value.
+
+The agent updates `plan.md` as work progresses, distinguishing pending, in-progress, completed, and blocked work.
+
+Do not request redundant approval for work already explicitly authorized.
 
 ### Stage 6. Verify every deliverable
 
@@ -159,13 +169,21 @@ Depending on the project, this may include:
 
 The agent must never claim a check passed unless it actually executed successfully.
 
+Use precise verification states:
+
+- **Passed:** Executed successfully.
+- **Failed:** Executed and reported a failure.
+- **Blocked:** Could not execute because of an external limitation.
+- **Not executed:** Was not run.
+- **Not applicable:** Does not apply to the change.
+
 ### Stage 7. Manage scope changes
 
-New information may reveal that the approved plan is incomplete or incorrect.
+New information may reveal that the implementation approach is incomplete or incorrect.
 
 SpecFirst distinguishes minor implementation adjustments from material scope changes.
 
-Minor adjustments may be handled autonomously when they do not alter the agreed outcome.
+Minor adjustments may be handled autonomously when they do not alter the agreed outcome or introduce meaningful new risk.
 
 Material changes require impact analysis, an updated proposal, and user approval before implementation.
 
@@ -177,14 +195,14 @@ The agent provides a final delivery report describing:
 - Files and components affected.
 - Verification commands and actual results.
 - Known limitations.
-- Deviations from the approved plan.
+- Deviations from the approved approach, when applicable.
 - Outstanding issues.
 
-The final `plan.md` remains as a record of the approved work and its actual execution.
+Update the persistent `plan.md` when one exists.
 
 ## 4. The role of plan.md
 
-`plan.md` is the persistent execution record for a software change.
+`plan.md` is the persistent execution record for a meaningful software change.
 
 It connects requirements, decisions, implementation, and verification.
 
@@ -192,10 +210,10 @@ Its lifecycle is:
 
 1. Requirements are investigated and validated.
 2. Implementation impact is analyzed.
-3. The proposed plan is presented.
-4. The user approves the plan.
+3. The proposed approach is documented.
+4. The user approves the approach.
 5. The approved plan is saved to the project root.
-6. Implementation progresses through authorized phases.
+6. Implementation progresses through authorized work.
 7. Actual progress and verification results are recorded.
 8. The completed document is retained.
 
@@ -203,40 +221,110 @@ The plan must represent reality, not an idealized version of what was intended.
 
 It must not contain invented test results, unverified file changes, or unapproved scope modifications.
 
-For conceptual questions, read-only investigations, and trivial changes, creating a persistent plan may be unnecessary.
+A persistent plan is generally unnecessary for:
+
+- Conceptual questions.
+- Programming explanations.
+- Read-only investigations.
+- Trivial changes.
+- Isolated, low-risk fixes with an obvious implementation.
+
+The absence of `plan.md` for these tasks is not a process failure.
 
 ## 5. Approval and authorization model
 
-User approval is a central part of SpecFirst.
+User authorization is essential, but it must be proportional to the task.
 
-The methodology distinguishes:
+SpecFirst distinguishes:
 
 - Requirements validation.
-- Approval of the implementation plan.
-- Authorization to execute phases.
+- Approval of the implementation approach.
+- Authorization to execute work.
 - Approval of material scope changes.
 
-These are separate decisions.
+These are separate decisions when the task requires them.
+
+### Small changes
+
+The user's direct request can authorize implementation when:
+
+- The requested outcome is explicit.
+- The scope is clearly bounded.
+- The change is low risk.
+- No consequential ambiguity remains.
+
+Do not request formal approval for an implementation approach that merely restates the user's request.
+
+### Standard changes
+
+Present the proposed approach, relevant decisions, scope, and risks.
+
+Obtain explicit approval before implementation.
+
+### High-risk changes
+
+Perform deeper investigation and risk assessment.
+
+Obtain explicit approval of the approach and relevant safeguards before implementation.
+
+Destructive or externally consequential actions require appropriate authorization regardless of task size.
 
 Approval of an implementation plan does not authorize unrelated work.
 
-Users may explicitly authorize multiple phases in advance, but the default remains incremental execution and reporting.
+Users may explicitly authorize multiple phases in advance. Do not request redundant approval for work already covered by that authorization.
 
 ## 6. Adaptive complexity
 
 SpecFirst does not impose the same process overhead on every task.
 
-### Simple tasks
+### Conversational tasks
 
-Use concise discovery, a lightweight plan where needed, and targeted verification.
+Examples:
+
+- Programming explanations.
+- Conceptual discussions.
+- Questions about existing behavior.
+
+Answer directly without unnecessary project inspection or implementation.
+
+### Small tasks
+
+Examples:
+
+- Typographical fixes.
+- Isolated configuration changes.
+- Simple, well-defined bugs.
+- Small behavior changes with clear expected outcomes.
+
+Use brief investigation, a concise approach, focused implementation, and targeted verification.
+
+Do not create a formal requirements specification or persistent plan unless a concrete reason justifies it.
 
 ### Standard tasks
 
-Use structured requirements, a persistent plan, logical implementation phases, and relevant automated tests.
+Examples:
 
-### Advanced tasks
+- New features.
+- Non-trivial bug fixes.
+- Refactoring.
+- Changes affecting multiple components.
 
-Include deeper architectural investigation, dependency analysis, risk assessment, detailed planning, and comprehensive verification.
+Use structured requirements, a persistent plan when appropriate, explicit approval, logical implementation phases, and relevant automated tests.
+
+### High-risk tasks
+
+Examples:
+
+- Authentication and authorization.
+- Sensitive data handling.
+- Database migrations.
+- Security-sensitive changes.
+- Architectural changes.
+- Destructive operations.
+
+Include deeper architectural investigation, dependency analysis, risk assessment, detailed planning, explicit authorization, and comprehensive verification.
+
+A task may move to a higher level when investigation reveals additional complexity or risk.
 
 The process should be proportional to the complexity and consequences of the change.
 
@@ -253,7 +341,7 @@ Examples include:
 - Trivial changes where a persistent plan would add no meaningful value.
 - Urgent production incidents requiring immediate containment.
 
-Exceptions must be explicit and must not be used to bypass security constraints, invent approval, or conceal unverified work.
+Exceptions must not be used to bypass security constraints, invent approval, or conceal unverified work.
 
 ## 8. Relationship with Anthropic Agent Skills
 
@@ -261,7 +349,7 @@ SpecFirst is inspired by Anthropic's public Agent Skills approach.
 
 It adopts the Skill directory structure, `SKILL.md` conventions, and progressive disclosure of supporting references.
 
-SpecFirst builds on these conventions by defining a requirements-first engineering methodology with explicit validation, persistent planning, approval gates, controlled implementation, and evidence-based verification.
+SpecFirst builds on these conventions by defining a requirements-first engineering methodology with proportional discovery, planning, authorization, controlled implementation, and evidence-based verification.
 
 The project is independent and is not affiliated with or endorsed by Anthropic.
 
