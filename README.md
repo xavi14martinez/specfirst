@@ -67,25 +67,62 @@ The plan is an execution record, not just a checklist. It must reflect what was 
 
 ## Installation
 
-SpecFirst follows the [Agent Skills](https://github.com/anthropics/skills) directory structure and can be installed manually or through its Cursor plugin.
+SpecFirst follows the [Agent Skills](https://github.com/anthropics/skills) directory structure and can be installed directly from GitHub using the Skills CLI.
 
-### Cursor plugin
+### Recommended: Skills CLI
 
-SpecFirst includes a Cursor plugin manifest at `.cursor-plugin/plugin.json`.
+The [Skills CLI](https://github.com/vercel-labs/skills) supports Cursor and other compatible AI coding agents.
 
-To install the plugin locally:
+Requirements:
 
-1. Clone this repository.
-2. Make the repository available in Cursor's local plugin directory.
-3. Reload Cursor.
-4. Open **Customize → Plugins** and verify that SpecFirst appears.
+- Node.js 22.20 or later.
+- npm.
+
+Install SpecFirst globally in Cursor:
+
+```bash
+npx skills add xavi14martinez/specfirst --skill specfirst --agent cursor --global --yes
+```
+
+That's it. The CLI downloads the repository and installs the Skill in Cursor's global Skills directory.
+
+To install it in the current project instead, omit `--global`:
+
+```bash
+npx skills add xavi14martinez/specfirst --skill specfirst --agent cursor --yes
+```
+
+### Updating
+
+To check for updates:
+
+```bash
+npx skills check
+```
+
+To update SpecFirst:
+
+```bash
+npx skills update specfirst --global
+```
+
+### Uninstalling
+
+Remove the global installation with:
+
+```bash
+npx skills remove specfirst --global
+```
+
+### Cursor plugin development
+
+SpecFirst also includes a Cursor plugin manifest at `.cursor-plugin/plugin.json`.
+
+For local plugin development and testing, the repository can be copied into Cursor's local plugin directory.
 
 Example installation on macOS:
 
 ```bash
-git clone https://github.com/xavi14martinez/specfirst.git
-cd specfirst
-
 mkdir -p ~/.cursor/plugins/local/specfirst
 
 rsync -a --exclude='.git' --exclude='node_modules' ./ ~/.cursor/plugins/local/specfirst/
@@ -95,7 +132,7 @@ Reload Cursor using **Developer: Reload Window** from the Command Palette.
 
 The plugin exposes the existing `skills/specfirst/SKILL.md` entry point. The Skill is not duplicated inside the plugin manifest or stored in a second location.
 
-This installation method is intended for local development and testing. It does not publish the plugin to the Cursor Marketplace.
+This method is intended for plugin development and testing. For normal Skill installation, use the Skills CLI.
 
 ### Manual installation
 
