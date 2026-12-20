@@ -1,4 +1,3 @@
-
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,7 +41,9 @@ function validateUniqueStrings(values, label, description) {
 
   values.forEach((value, index) => {
     if (!isNonEmptyString(value)) {
-      error(`${label}: ${description} ${index + 1} must be a non-empty string.`);
+      error(
+        `${label}: ${description} ${index + 1} must be a non-empty string.`,
+      );
       return;
     }
 
@@ -59,7 +60,9 @@ function validateUniqueStrings(values, label, description) {
 
 function validateFiles(evaluation, label, realSkillDirectory) {
   if (evaluation.files === undefined) {
-    warning(`${label}: files is not defined; use an empty array when no files are required.`);
+    warning(
+      `${label}: files is not defined; use an empty array when no files are required.`,
+    );
     return;
   }
 
@@ -97,12 +100,16 @@ function validateFiles(evaluation, label, realSkillDirectory) {
     try {
       realFilePath = fs.realpathSync(absolutePath);
     } catch (cause) {
-      error(`${label}: could not resolve file path "${file}": ${cause.message}`);
+      error(
+        `${label}: could not resolve file path "${file}": ${cause.message}`,
+      );
       continue;
     }
 
     if (!isInsideDirectory(realSkillDirectory, realFilePath)) {
-      error(`${label}: referenced file resolves outside the Skill directory: ${file}`);
+      error(
+        `${label}: referenced file resolves outside the Skill directory: ${file}`,
+      );
       continue;
     }
 
@@ -111,7 +118,9 @@ function validateFiles(evaluation, label, realSkillDirectory) {
     try {
       stats = fs.statSync(realFilePath);
     } catch (cause) {
-      error(`${label}: could not inspect referenced file "${file}": ${cause.message}`);
+      error(
+        `${label}: could not inspect referenced file "${file}": ${cause.message}`,
+      );
       continue;
     }
 
@@ -145,7 +154,10 @@ function validateEvaluation(evaluation, index, usedIds, realSkillDirectory) {
     error(`${label}: expected_output must be a non-empty string.`);
   }
 
-  if (!Array.isArray(evaluation.expectations) || evaluation.expectations.length === 0) {
+  if (
+    !Array.isArray(evaluation.expectations) ||
+    evaluation.expectations.length === 0
+  ) {
     error(`${label}: expectations must be a non-empty array.`);
   } else {
     validateUniqueStrings(evaluation.expectations, label, "expectation");
@@ -158,11 +170,17 @@ function validateEvaluation(evaluation, index, usedIds, realSkillDirectory) {
   }
 
   if (evaluation.critical_failures === undefined) {
-    warning(`${label}: critical_failures is missing; use an empty array when there are no critical failures.`);
+    warning(
+      `${label}: critical_failures is missing; use an empty array when there are no critical failures.`,
+    );
   } else if (!Array.isArray(evaluation.critical_failures)) {
     error(`${label}: critical_failures must be an array.`);
   } else {
-    validateUniqueStrings(evaluation.critical_failures, label, "critical failure");
+    validateUniqueStrings(
+      evaluation.critical_failures,
+      label,
+      "critical failure",
+    );
   }
 
   validateFiles(evaluation, label, realSkillDirectory);

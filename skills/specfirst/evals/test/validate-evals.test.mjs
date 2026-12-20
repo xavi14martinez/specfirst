@@ -1,4 +1,3 @@
-
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,14 +7,11 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const validatorPath = path.resolve(
-  currentDirectory,
-  "../validate-evals.mjs"
-);
+const validatorPath = path.resolve(currentDirectory, "../validate-evals.mjs");
 
 function createFixture(evaluationDocument) {
   const temporaryDirectory = fs.mkdtempSync(
-    path.join(os.tmpdir(), "specfirst-evals-")
+    path.join(os.tmpdir(), "specfirst-evals-"),
   );
 
   const skillDirectory = path.join(temporaryDirectory, "skill");
@@ -25,7 +21,7 @@ function createFixture(evaluationDocument) {
 
   fs.writeFileSync(
     path.join(evalsDirectory, "evals.json"),
-    JSON.stringify(evaluationDocument, null, 2)
+    JSON.stringify(evaluationDocument, null, 2),
   );
 
   return {
@@ -52,9 +48,7 @@ function validDocument() {
         prompt: "Implement a feature.",
         expected_output: "The agent clarifies requirements first.",
         files: [],
-        expectations: [
-          "The agent asks questions before planning.",
-        ],
+        expectations: ["The agent asks questions before planning."],
         critical_failures: [
           "The agent modifies files before requirements are approved.",
         ],
@@ -95,7 +89,7 @@ test("rejects invalid JSON", () => {
     copyValidator(fixture);
     fs.writeFileSync(
       path.join(path.dirname(fixture.validator), "evals.json"),
-      "{ invalid json"
+      "{ invalid json",
     );
 
     assertValidationFails(fixture, /Invalid JSON/);
@@ -202,7 +196,7 @@ test("rejects evaluations without expectations", () => {
 test("rejects duplicate expectations", () => {
   const document = validDocument();
   document.evals[0].expectations.push(
-    "  THE AGENT ASKS QUESTIONS BEFORE PLANNING.  "
+    "  THE AGENT ASKS QUESTIONS BEFORE PLANNING.  ",
   );
 
   const fixture = createFixture(document);
@@ -251,7 +245,10 @@ test("rejects empty critical failure descriptions", () => {
 
   try {
     copyValidator(fixture);
-    assertValidationFails(fixture, /critical failure 1 must be a non-empty string/);
+    assertValidationFails(
+      fixture,
+      /critical failure 1 must be a non-empty string/,
+    );
   } finally {
     fixture.cleanup();
   }
@@ -259,10 +256,7 @@ test("rejects empty critical failure descriptions", () => {
 
 test("rejects duplicate file references", () => {
   const document = validDocument();
-  document.evals[0].files = [
-    "evals/files/sample.md",
-    "evals/files/SAMPLE.md",
-  ];
+  document.evals[0].files = ["evals/files/sample.md", "evals/files/SAMPLE.md"];
 
   const fixture = createFixture(document);
 
@@ -301,14 +295,14 @@ test("rejects symbolic links pointing outside the Skill directory", () => {
 
     const externalFile = path.join(
       path.dirname(fixture.skillDirectory),
-      "external.txt"
+      "external.txt",
     );
 
     const linkedFile = path.join(
       fixture.skillDirectory,
       "evals",
       "files",
-      "external.txt"
+      "external.txt",
     );
 
     fs.mkdirSync(path.dirname(linkedFile), { recursive: true });
@@ -317,7 +311,7 @@ test("rejects symbolic links pointing outside the Skill directory", () => {
 
     assertValidationFails(
       fixture,
-      /referenced file resolves outside the Skill directory/
+      /referenced file resolves outside the Skill directory/,
     );
   } finally {
     fixture.cleanup();

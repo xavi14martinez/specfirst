@@ -1,4 +1,3 @@
-
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +14,11 @@ const checks = [
     script: path.join("test", "validate-evals.test.mjs"),
     args: ["--test"],
   },
+  {
+    name: "Behavioral results scorer tests",
+    script: path.join("test", "score-results.test.mjs"),
+    args: ["--test"],
+  },
 ];
 
 for (const check of checks) {
@@ -26,7 +30,7 @@ for (const check of checks) {
     [...(check.args ?? []), path.join(currentDirectory, check.script)],
     {
       stdio: "inherit",
-    }
+    },
   );
 
   if (result.error) {

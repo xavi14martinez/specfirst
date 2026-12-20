@@ -1,0 +1,22 @@
+{
+  "name": "specfirst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A specification-first workflow for AI-assisted software development.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,mjs,json,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,json,yml,yaml}\"",
+    "check": "node skills/specfirst/evals/run-checks.mjs && npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}
