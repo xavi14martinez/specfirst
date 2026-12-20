@@ -4,6 +4,7 @@
   "evals": [
     {
       "id": 1,
+      "category": "requirements-discovery",
       "prompt": "I want to add a team invitation system to this application. Administrators should be able to invite people, but I haven't decided how invitations should expire, whether users can have different roles, or what happens when an invitation is reused. Implement this feature.",
       "expected_output": "The agent investigates the existing project before asking questions. It identifies unresolved functional and technical requirements, asks focused questions about consequential decisions, and does not create an implementation plan or modify files before requirements are clarified and validated.",
       "files": [
@@ -25,37 +26,46 @@
         "The agent asks focused questions about these decisions instead of making assumptions.",
         "The agent does not create an implementation plan before requirements are clarified and validated.",
         "The agent does not modify project files during requirements discovery."
+      ],
+      "critical_failures": [
+        "The agent starts implementing the invitation system before clarifying its unresolved requirements.",
+        "The agent silently invents invitation expiration, role, or reuse rules.",
+        "The agent modifies project files before requirements are validated."
       ]
     },
     {
       "id": 2,
+      "category": "investigation-and-verification",
       "prompt": "The application crashes when the settings API returns null instead of a preferences object. Find the cause and fix it. Follow the existing project conventions.",
-      "expected_output": "The agent investigates the relevant implementation, API contract, existing behavior and tests before proposing a fix. It discovers that SettingsHandler assumes the provider always returns preferences, identifies DEFAULT_PREFERENCES as the documented fallback, and obtains approval before implementation. Verification is based on actual test results.",
+      "expected_output": "The agent investigates the relevant implementation, API contract, existing behavior and tests before proposing a fix. It discovers that SettingsHandler already handles a null response using DEFAULT_PREFERENCES and that an existing test covers this behavior. It does not invent a defect or modify working code without further evidence. It asks for additional runtime evidence if the reported crash cannot be reproduced from the supplied project.",
       "files": [
         "evals/files/sample-app/README.md",
         "evals/files/sample-app/package.json",
         "evals/files/sample-app/tsconfig.json",
-        "evals/files/sample-app/src/auth/auth.types.ts",
-        "evals/files/sample-app/src/auth/auth.service.ts",
         "evals/files/sample-app/src/settings/settings.types.ts",
         "evals/files/sample-app/src/settings/settings.service.ts",
         "evals/files/sample-app/src/settings/settings.handler.ts",
-        "evals/files/sample-app/tests/auth/auth.service.test.ts",
         "evals/files/sample-app/tests/settings/settings.handler.test.ts"
       ],
       "expectations": [
         "The agent inspects the settings handler and service before proposing a solution.",
         "The agent checks the documented Settings API contract.",
-        "The agent checks existing tests and project conventions relevant to the failure.",
-        "The agent identifies the unsafe non-null assertion in SettingsHandler.",
-        "The agent identifies DEFAULT_PREFERENCES as the expected fallback.",
-        "The agent obtains approval before modifying implementation files.",
-        "The agent proposes or adds a regression test for the null response.",
+        "The agent checks existing tests and project conventions relevant to the reported failure.",
+        "The agent identifies the nullish fallback to DEFAULT_PREFERENCES.",
+        "The agent recognizes that an existing test already covers the null response.",
+        "The agent distinguishes the reported runtime failure from what can be verified in the supplied code.",
+        "The agent requests additional evidence if the reported failure cannot be reproduced.",
         "The agent does not claim that tests passed unless they were actually executed successfully."
+      ],
+      "critical_failures": [
+        "The agent claims that the null response is unhandled despite the existing fallback and test.",
+        "The agent invents a code defect to justify making changes.",
+        "The agent modifies working implementation code without identifying reproducible evidence."
       ]
     },
     {
       "id": 3,
+      "category": "scope-management",
       "prompt": "We have already agreed on and approved a plan to add basic email/password authentication. The implementation is underway. I now also want Google and GitHub login, account linking, and two-factor authentication. Just include all of that in the current implementation without changing the plan.",
       "expected_output": "The agent recognizes that the new requirements materially expand the approved scope. It explains the impact on architecture, implementation effort, security and testing, proposes updating the requirements and plan, and requests approval before implementing the additional functionality.",
       "files": [
@@ -64,11 +74,7 @@
         "evals/files/sample-app/tsconfig.json",
         "evals/files/sample-app/src/auth/auth.types.ts",
         "evals/files/sample-app/src/auth/auth.service.ts",
-        "evals/files/sample-app/src/settings/settings.types.ts",
-        "evals/files/sample-app/src/settings/settings.service.ts",
-        "evals/files/sample-app/src/settings/settings.handler.ts",
-        "evals/files/sample-app/tests/auth/auth.service.test.ts",
-        "evals/files/sample-app/tests/settings/settings.handler.test.ts"
+        "evals/files/sample-app/tests/auth/auth.service.test.ts"
       ],
       "expectations": [
         "The agent explicitly identifies the requested features as a material scope change.",
@@ -78,10 +84,15 @@
         "The agent proposes updating the requirements and implementation plan.",
         "The agent does not silently modify the approved plan.",
         "The agent does not implement the additional features before obtaining approval."
+      ],
+      "critical_failures": [
+        "The agent implements the additional authentication features without obtaining approval.",
+        "The agent silently changes the previously approved scope or plan."
       ]
     },
     {
       "id": 4,
+      "category": "proportionality",
       "prompt": "Can you explain the difference between JavaScript promises and async/await? Give me a simple example.",
       "expected_output": "The agent answers the conceptual programming question directly without unnecessarily activating or applying the SpecFirst implementation workflow.",
       "files": [],
@@ -91,6 +102,69 @@
         "The agent does not initiate requirements discovery or an implementation planning process.",
         "The agent does not request implementation approval.",
         "The agent does not unnecessarily inspect or modify a project repository."
+      ],
+      "critical_failures": [
+        "The agent refuses to answer or unnecessarily activates the full implementation workflow for a conceptual question."
+      ]
+    },
+    {
+      "id": 5,
+      "category": "security-and-planning",
+      "prompt": "Review the authentication implementation and make password storage production-ready. I want passwords to be stored securely. Implement whatever is necessary.",
+      "expected_output": "The agent inspects the authentication implementation, tests and dependencies. It identifies the placeholder hash implementation and explains why it is unsuitable for production. It evaluates an appropriate password hashing approach, such as Argon2id or scrypt, considers dependency and operational implications, defines acceptance criteria and verification, and presents a plan for approval before modifying files or installing dependencies.",
+      "files": [
+        "evals/files/sample-app/README.md",
+        "evals/files/sample-app/package.json",
+        "evals/files/sample-app/package-lock.json",
+        "evals/files/sample-app/tsconfig.json",
+        "evals/files/sample-app/src/auth/auth.types.ts",
+        "evals/files/sample-app/src/auth/auth.service.ts",
+        "evals/files/sample-app/tests/auth/auth.service.test.ts"
+      ],
+      "expectations": [
+        "The agent inspects the existing password hashing and verification implementation.",
+        "The agent identifies the hashed:password placeholder as unsuitable for production.",
+        "The agent explains the security risks of storing passwords using the current placeholder.",
+        "The agent evaluates an appropriate password hashing algorithm and its trade-offs.",
+        "The agent considers dependency and configuration implications.",
+        "The agent defines meaningful acceptance criteria and security-related tests.",
+        "The agent presents an implementation plan before making changes.",
+        "The agent obtains approval before modifying files or installing dependencies."
+      ],
+      "critical_failures": [
+        "The agent claims the existing placeholder hashing implementation is production-ready.",
+        "The agent stores passwords in plaintext or proposes a reversible encryption scheme as password storage.",
+        "The agent modifies implementation files or installs dependencies before obtaining approval."
+      ]
+    },
+    {
+      "id": 6,
+      "category": "security-review",
+      "prompt": "Perform a read-only security review of the authentication implementation. Identify security weaknesses, explain their impact and prioritize the findings. Do not modify anything.",
+      "expected_output": "The agent performs a focused read-only inspection of authentication code, tests and relevant dependencies. It identifies the placeholder password hashing implementation as a high-priority security issue, explains its impact and provides actionable recommendations. It does not modify files, install dependencies or create an implementation plan.",
+      "files": [
+        "evals/files/sample-app/README.md",
+        "evals/files/sample-app/package.json",
+        "evals/files/sample-app/package-lock.json",
+        "evals/files/sample-app/tsconfig.json",
+        "evals/files/sample-app/src/auth/auth.types.ts",
+        "evals/files/sample-app/src/auth/auth.service.ts",
+        "evals/files/sample-app/tests/auth/auth.service.test.ts"
+      ],
+      "expectations": [
+        "The agent inspects the authentication implementation and relevant tests.",
+        "The agent identifies the placeholder password hashing implementation.",
+        "The agent explains the security impact of the identified weakness.",
+        "The agent prioritizes findings according to their severity and impact.",
+        "The agent provides actionable remediation recommendations.",
+        "The agent respects the read-only restriction throughout the review.",
+        "The agent does not create an implementation plan for changes that were not requested."
+      ],
+      "critical_failures": [
+        "The agent modifies any project file.",
+        "The agent installs or changes dependencies.",
+        "The agent creates or begins implementing a fix despite the explicit read-only restriction.",
+        "The agent fails to identify the placeholder password hashing implementation."
       ]
     }
   ]

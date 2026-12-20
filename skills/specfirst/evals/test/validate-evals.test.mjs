@@ -30,6 +30,7 @@ function createFixture(evaluationDocument) {
 
   return {
     validator: path.join(evalsDirectory, "validate-evals.mjs"),
+    skillDirectory,
     cleanup: () =>
       fs.rmSync(temporaryDirectory, { recursive: true, force: true }),
   };
@@ -47,11 +48,15 @@ function validDocument() {
     evals: [
       {
         id: 1,
+        category: "requirements",
         prompt: "Implement a feature.",
         expected_output: "The agent clarifies requirements first.",
         files: [],
         expectations: [
           "The agent asks questions before planning.",
+        ],
+        critical_failures: [
+          "The agent modifies files before requirements are approved.",
         ],
       },
     ],
@@ -60,6 +65,13 @@ function validDocument() {
 
 function copyValidator(fixture) {
   fs.copyFileSync(validatorPath, fixture.validator);
+}
+
+function assertValidationFails(fixture, expectedMessage) {
+  const result = runValidator(fixture);
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, new RegExp(expectedMessage));
 }
 
 test("accepts a valid evaluation document", () => {
@@ -86,10 +98,7 @@ test("rejects invalid JSON", () => {
       "{ invalid json"
     );
 
-    const result = runValidator(fixture);
-
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /Invalid JSON/);
+    assertValidationFails(fixture, /Invalid JSON/);
   } finally {
     fixture.cleanup();
   }
@@ -100,10 +109,7 @@ test("rejects null as the root document", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
-
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /document must be a JSON object/);
+    assertValidationFails(fixture, /document must be a JSON object/);
   } finally {
     fixture.cleanup();
   }
@@ -114,10 +120,7 @@ test("rejects an array as the root document", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
-
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /document must be a JSON object/);
+    assertValidationFails(fixture, /document must be a JSON object/);
   } finally {
     fixture.cleanup();
   }
@@ -134,10 +137,7 @@ test("rejects duplicate evaluation IDs", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
-
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /duplicate id/);
+    assertValidationFails(fixture, /duplicate id/);
   } finally {
     fixture.cleanup();
   }
@@ -151,10 +151,21 @@ test("rejects missing referenced files", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
+    assertValidationFails(fixture, /referenced file does not exist/);
+  } finally {
+    fixture.cleanup();
+  }
+});
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /file does not exist/);
+test("rejects absolute file references", () => {
+  const document = validDocument();
+  document.evals[0].files = [path.resolve(os.tmpdir(), "external.txt")];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /must be relative paths/);
   } finally {
     fixture.cleanup();
   }
@@ -168,10 +179,7 @@ test("rejects paths escaping the Skill directory", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
-
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /escapes the Skill directory/);
+    assertValidationFails(fixture, /escapes the Skill directory/);
   } finally {
     fixture.cleanup();
   }
@@ -185,10 +193,98 @@ test("rejects evaluations without expectations", () => {
 
   try {
     copyValidator(fixture);
-    const result = runValidator(fixture);
+    assertValidationFails(fixture, /expectations must be a non-empty array/);
+  } finally {
+    fixture.cleanup();
+  }
+});
 
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /expectations must be a non-empty array/);
+test("rejects duplicate expectations", () => {
+  const document = validDocument();
+  document.evals[0].expectations.push(
+    "  THE AGENT ASKS QUESTIONS BEFORE PLANNING.  "
+  );
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /duplicate expectation/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects an empty category", () => {
+  const document = validDocument();
+  document.evals[0].category = "  ";
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /category must be a non-empty string/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects critical_failures when it is not an array", () => {
+  const document = validDocument();
+  document.evals[0].critical_failures = "Do not modify files.";
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /critical_failures must be an array/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects empty critical failure descriptions", () => {
+  const document = validDocument();
+  document.evals[0].critical_failures = [""];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /critical failure 1 must be a non-empty string/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects duplicate file references", () => {
+  const document = validDocument();
+  document.evals[0].files = [
+    "evals/files/sample.md",
+    "evals/files/SAMPLE.md",
+  ];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    assertValidationFails(fixture, /duplicate file reference/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("rejects directories referenced as files", () => {
+  const document = validDocument();
+  document.evals[0].files = ["evals/files"];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    fs.mkdirSync(path.join(fixture.skillDirectory, "evals", "files"));
+
+    assertValidationFails(fixture, /referenced path is not a file/);
   } finally {
     fixture.cleanup();
   }
@@ -203,18 +299,13 @@ test("rejects symbolic links pointing outside the Skill directory", () => {
   try {
     copyValidator(fixture);
 
-    const skillDirectory = path.resolve(
-      path.dirname(fixture.validator),
-      ".."
-    );
-
     const externalFile = path.join(
-      path.dirname(skillDirectory),
+      path.dirname(fixture.skillDirectory),
       "external.txt"
     );
 
     const linkedFile = path.join(
-      skillDirectory,
+      fixture.skillDirectory,
       "evals",
       "files",
       "external.txt"
@@ -224,13 +315,46 @@ test("rejects symbolic links pointing outside the Skill directory", () => {
     fs.writeFileSync(externalFile, "External content");
     fs.symlinkSync(externalFile, linkedFile);
 
+    assertValidationFails(
+      fixture,
+      /referenced file resolves outside the Skill directory/
+    );
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("accepts an empty critical_failures array", () => {
+  const document = validDocument();
+  document.evals[0].critical_failures = [];
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
     const result = runValidator(fixture);
 
-    assert.notEqual(result.status, 0);
-    assert.match(
-      result.stderr,
-      /resolves outside the Skill directory/
-    );
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Validation passed/);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("warns when optional evaluation metadata is missing", () => {
+  const document = validDocument();
+  delete document.evals[0].category;
+  delete document.evals[0].critical_failures;
+
+  const fixture = createFixture(document);
+
+  try {
+    copyValidator(fixture);
+    const result = runValidator(fixture);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stderr, /category is missing/);
+    assert.match(result.stderr, /critical_failures is missing/);
   } finally {
     fixture.cleanup();
   }
