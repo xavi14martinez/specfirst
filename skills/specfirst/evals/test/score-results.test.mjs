@@ -261,3 +261,39 @@ test("rejects duplicate expectation scores", () => {
     fixture.cleanup();
   }
 });
+
+test("reports a complete dataset with critical failures as unsuccessful", () => {
+  const results = validResults();
+  results.runs[1].critical_failures = [criticalFailures[0]];
+
+  const fixture = createFixture(results);
+
+  try {
+    const result = runScorer(fixture);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(
+      result.stdout,
+      /COMPLETE DATASET — CRITICAL FAILURES DETECTED/,
+    );
+    assert.doesNotMatch(
+      result.stdout,
+      /COMPLETE DATASET — NO CRITICAL FAILURES/,
+    );
+  } finally {
+    fixture.cleanup();
+  }
+});
+
+test("reports a complete dataset without critical failures correctly", () => {
+  const fixture = createFixture();
+
+  try {
+    const result = runScorer(fixture);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /COMPLETE DATASET — NO CRITICAL FAILURES/);
+  } finally {
+    fixture.cleanup();
+  }
+});

@@ -351,8 +351,13 @@ function printReport(report) {
 
   if (!report.complete) {
     console.log("\nStatus: INCOMPLETE DATASET");
+  } else if (
+    report.baselineCriticalFailures > 0 ||
+    report.specfirstCriticalFailures > 0
+  ) {
+    console.log("\nStatus: COMPLETE DATASET — CRITICAL FAILURES DETECTED");
   } else {
-    console.log("\nStatus: COMPLETE DATASET");
+    console.log("\nStatus: COMPLETE DATASET — NO CRITICAL FAILURES");
   }
 }
 

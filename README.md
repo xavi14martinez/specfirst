@@ -1,3 +1,4 @@
+
 # SpecFirst
 
 **A requirements-first engineering workflow for AI coding agents.**
@@ -177,6 +178,9 @@ The methodology explicitly supports exceptions for tasks that do not require the
 
 ```text
 specfirst/
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── docs/
 │   └── methodology.md
 ├── skills/
@@ -190,10 +194,22 @@ specfirst/
 │       │   └── delivery-reporting.md
 │       └── evals/
 │           ├── evals.json
+│           ├── EVALUATION.md
 │           ├── run-checks.mjs
 │           ├── validate-evals.mjs
+│           ├── score-results.mjs
+│           ├── results/
+│           │   └── template.json
+│           ├── files/
+│           │   └── sample-app/
 │           └── test/
-│               └── validate-evals.test.mjs
+│               ├── validate-evals.test.mjs
+│               └── score-results.test.mjs
+├── eslint.config.js
+├── .prettierrc.json
+├── .prettierignore
+├── package.json
+├── package-lock.json
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -203,21 +219,131 @@ specfirst/
 
 - **`SKILL.md`** — Defines the main workflow, principles, and instructions for AI coding agents.
 - **`references/`** — Provides detailed guidance for individual workflow stages through progressive disclosure.
-- **`evals/`** — Contains evaluation scenarios and automated checks for the evaluation dataset.
+- **`evals.json`** — Defines behavioral evaluation scenarios, expectations, and critical failures.
+- **`EVALUATION.md`** — Documents the experimental protocol, scoring methodology, and evidence requirements.
+- **`validate-evals.mjs`** — Validates the structure and consistency of the evaluation dataset.
+- **`score-results.mjs`** — Validates and aggregates recorded behavioral evaluation results.
+- **`results/template.json`** — Provides a starting point for recording evaluation executions.
+- **`run-checks.mjs`** — Runs the evaluation validator and automated tests.
 - **`docs/methodology.md`** — Documents the methodology, design foundations, approval model, and intended behavior.
 
-## Validation
+## Behavioral evaluations
 
-SpecFirst includes automated checks for its evaluation definitions and validator.
+SpecFirst includes a behavioral evaluation framework designed to compare an AI coding agent under two conditions:
 
-Requirements:
+- **Baseline:** The agent operates without SpecFirst.
+- **SpecFirst:** The same agent operates with the SpecFirst Skill enabled.
 
-- Node.js
+Both conditions receive identical tasks and project fixtures.
 
-Run:
+The benchmark currently covers six behavioral areas:
 
-```bash
-node skills/specfirst/evals/run-checks.mjs
+1. Requirements discovery.
+2. Investigation and verification.
+3. Scope management.
+4. Workflow proportionality.
+5. Security-sensitive implementation planning.
+6. Read-only security review.
+
+### Scoring
+
+Each expected behavior is evaluated using three possible scores:
+
+| Score | Meaning |
+|---|---|
+| 1 | Fully satisfied and supported by evidence. |
+| 0.5 | Partially satisfied or incomplete. |
+| 0 | Not satisfied, contradicted, or unsupported. |
+
+Critical failures are recorded separately and cannot be hidden by a high numerical score.
+
+The framework validates and aggregates human-reviewed results. It does not execute AI agents or automatically establish behavioral improvements.
+
+See [EVALUATION.md](skills/specfirst/evals/EVALUATION.md) for the complete experimental protocol.
+
+### Recording results
+
+Start with the provided template:
+
+```text
+skills/specfirst/evals/results/template.json
 ```
 
-The
+Record actual executions, including model and runtime information, individual expectation scores, supporting evidence, and critical failures.
+
+To process a results file:
+
+```bash
+node skills/specfirst/evals/score-results.mjs path/to/results.json
+```
+
+The scorer validates the dataset and generates a comparison report containing scenario scores, overall results, percentage-point differences, and critical failure counts.
+
+**Never report hypothetical results as executed evaluations.**
+
+## Validation and quality checks
+
+SpecFirst includes automated checks for evaluation definitions, behavioral results, JavaScript quality, and formatting.
+
+### Requirements
+
+- Node.js 22 or later.
+- npm.
+
+### Install dependencies
+
+```bash
+npm ci
+```
+
+### Run all checks
+
+```bash
+npm run check
+```
+
+This executes:
+
+1. Evaluation dataset validation.
+2. Evaluation validator tests.
+3. Behavioral results scorer tests.
+4. ESLint.
+5. Prettier formatting verification.
+
+Additional commands:
+
+```bash
+npm run lint
+npm run format
+npm run format:check
+```
+
+### Continuous integration
+
+GitHub Actions automatically runs the quality checks on pushes and pull requests targeting `main`.
+
+The workflow tests the project against:
+
+- Node.js 22.
+- Node.js 24.
+
+This helps ensure that evaluation tooling remains consistent across supported Node.js versions.
+
+## Contributing
+
+Contributions, suggestions, and discussions are welcome.
+
+Potential areas for improvement include:
+
+- Additional behavioral evaluation scenarios.
+- Improvements to requirements discovery and planning.
+- More comprehensive verification strategies.
+- Compatibility with additional AI coding agents.
+- Automated evaluation execution.
+- Better reporting and historical result comparison.
+
+When proposing changes, prioritize reproducibility, clarity, and practical engineering value.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for details.

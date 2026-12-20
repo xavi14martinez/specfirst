@@ -1,0 +1,9 @@
+{
+  "metadata": {
+    "date": "YYYY-MM-DD",
+    "model": "Exact model and version",
+    "agent": "Agent name and version",
+    "runtime": "Runtime and version"
+  },
+  "runs": []
+}
