@@ -1,4 +1,3 @@
-
 # SpecFirst
 
 **A requirements-first engineering workflow for AI coding agents.**
@@ -36,16 +35,16 @@ SpecFirst addresses these problems by making the engineering process explicit, s
 
 SpecFirst follows eight stages:
 
-| Stage | Name | Purpose |
-|---|---|---|
-| 01 | Understand and investigate | Inspect the project and relevant context before asking questions. |
-| 02 | Discover and clarify | Identify missing information and resolve consequential uncertainties. |
-| 03 | Validate requirements | Establish scope, constraints, expected outcomes, and acceptance criteria. |
-| 04 | Plan the implementation | Define the technical approach and prepare a persistent implementation plan. |
-| 05 | Implement incrementally | Execute approved work in logical, verifiable phases. |
-| 06 | Verify every deliverable | Run relevant checks and report actual results. |
-| 07 | Manage scope changes | Evaluate new requirements and obtain approval for material changes. |
-| 08 | Close the task | Update the plan and provide a final delivery report. |
+| Stage | Name                       | Purpose                                                                     |
+| ----- | -------------------------- | --------------------------------------------------------------------------- |
+| 01    | Understand and investigate | Inspect the project and relevant context before asking questions.           |
+| 02    | Discover and clarify       | Identify missing information and resolve consequential uncertainties.       |
+| 03    | Validate requirements      | Establish scope, constraints, expected outcomes, and acceptance criteria.   |
+| 04    | Plan the implementation    | Define the technical approach and prepare a persistent implementation plan. |
+| 05    | Implement incrementally    | Execute approved work in logical, verifiable phases.                        |
+| 06    | Verify every deliverable   | Run relevant checks and report actual results.                              |
+| 07    | Manage scope changes       | Evaluate new requirements and obtain approval for material changes.         |
+| 08    | Close the task             | Update the plan and provide a final delivery report.                        |
 
 ### The `plan.md` approach
 
@@ -177,18 +176,18 @@ Adapt the workflow to the complexity and risk of the task. A conceptual question
 
 SpecFirst is intended for tasks where a structured engineering process adds value.
 
-| Scenario | Recommended |
-|---|---|
-| Implementing a new feature | Yes |
-| Fixing a non-trivial bug | Yes |
-| Refactoring existing functionality | Yes |
-| Changing application architecture | Yes |
-| Modifying APIs or data contracts | Yes |
-| Security-sensitive code changes | Yes |
-| Simple programming questions | No |
-| Conceptual explanations | No |
-| Read-only code reviews | No |
-| Trivial changes | Usually not necessary |
+| Scenario                           | Recommended           |
+| ---------------------------------- | --------------------- |
+| Implementing a new feature         | Yes                   |
+| Fixing a non-trivial bug           | Yes                   |
+| Refactoring existing functionality | Yes                   |
+| Changing application architecture  | Yes                   |
+| Modifying APIs or data contracts   | Yes                   |
+| Security-sensitive code changes    | Yes                   |
+| Simple programming questions       | No                    |
+| Conceptual explanations            | No                    |
+| Read-only code reviews             | No                    |
+| Trivial changes                    | Usually not necessary |
 
 The methodology explicitly supports exceptions for tasks that do not require the complete workflow.
 
@@ -225,6 +224,7 @@ specfirst/
 │           │   └── sample-app/
 │           └── test/
 │               ├── validate-evals.test.mjs
+│               ├── validate-plugin.test.mjs
 │               └── score-results.test.mjs
 ├── eslint.config.js
 ├── .prettierrc.json
@@ -246,7 +246,8 @@ specfirst/
 - **`validate-plugin.mjs`** — Validates the Cursor plugin manifest and the presence of the Skill entry point.
 - **`score-results.mjs`** — Validates and aggregates recorded behavioral evaluation results.
 - **`results/template.json`** — Provides a starting point for recording evaluation executions.
-- **`run-checks.mjs`** — Runs the plugin and evaluation validation checks and automated tests.
+- **`run-checks.mjs`** — Runs plugin and evaluation validation, together with their automated tests.
+- **`test/`** — Contains automated tests for the plugin validator, evaluation validator, and results scorer.
 - **`docs/methodology.md`** — Documents the methodology, design foundations, approval model, and intended behavior.
 
 ## Behavioral evaluations
@@ -271,11 +272,11 @@ The benchmark currently covers six behavioral areas:
 
 Each expected behavior is evaluated using three possible scores:
 
-| Score | Meaning |
-|---|---|
-| 1 | Fully satisfied and supported by evidence. |
-| 0.5 | Partially satisfied or incomplete. |
-| 0 | Not satisfied, contradicted, or unsupported. |
+| Score | Meaning                                      |
+| ----- | -------------------------------------------- |
+| 1     | Fully satisfied and supported by evidence.   |
+| 0.5   | Partially satisfied or incomplete.           |
+| 0     | Not satisfied, contradicted, or unsupported. |
 
 Critical failures are recorded separately and cannot be hidden by a high numerical score.
 
@@ -327,11 +328,12 @@ npm run check
 This executes:
 
 1. Cursor plugin manifest validation.
-2. Evaluation dataset validation.
-3. Evaluation validator tests.
-4. Behavioral results scorer tests.
-5. ESLint.
-6. Prettier formatting verification.
+2. Cursor plugin validator tests.
+3. Evaluation dataset validation.
+4. Evaluation validator tests.
+5. Behavioral results scorer tests.
+6. ESLint.
+7. Prettier formatting verification.
 
 Additional commands:
 
