@@ -1,4 +1,3 @@
-
 # Testing and Verification
 
 Detailed instructions for designing, executing, and reporting tests and verification activities throughout implementation.

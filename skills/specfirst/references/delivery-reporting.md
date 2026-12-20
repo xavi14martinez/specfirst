@@ -126,10 +126,10 @@ Whenever practical, include the actual command used.
 
 Examples:
 
-| Check | Result | Evidence |
-|---|---|---|
-| Unit tests | Passed | `npm test` — 24 tests passed |
-| Type checking | Passed | `npm run typecheck` |
+| Check            | Result       | Evidence                              |
+| ---------------- | ------------ | ------------------------------------- |
+| Unit tests       | Passed       | `npm test` — 24 tests passed          |
+| Type checking    | Passed       | `npm run typecheck`                   |
 | Production build | Not executed | Not required for this isolated change |
 
 Never infer successful execution from:

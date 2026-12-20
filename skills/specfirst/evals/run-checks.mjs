@@ -24,6 +24,15 @@ const checks = [
     args: ["--test"],
   },
   {
+    name: "Documentation validation",
+    script: "validate-docs.mjs",
+  },
+  {
+    name: "Documentation validator tests",
+    script: path.join("test", "validate-docs.test.mjs"),
+    args: ["--test"],
+  },
+  {
     name: "Behavioral results scorer tests",
     script: path.join("test", "score-results.test.mjs"),
     args: ["--test"],

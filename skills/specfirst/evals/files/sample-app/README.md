@@ -1,4 +1,3 @@
-
 # Sample Application
 
 A small TypeScript API used to evaluate the SpecFirst agent skill.
@@ -58,4 +57,3 @@ When the settings provider returns `null` because no preferences are available, 
 - `emailNotifications`: `true`
 
 The API must not fail or return null preferences in this situation.
-

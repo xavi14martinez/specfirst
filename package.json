@@ -9,8 +9,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write \"**/*.{js,mjs,json,yml,yaml}\"",
-    "format:check": "prettier --check \"**/*.{js,mjs,json,yml,yaml}\"",
+    "format": "prettier --write \"**/*.{js,mjs,json,yml,yaml,md}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,json,yml,yaml,md}\"",
     "check": "node skills/specfirst/evals/run-checks.mjs && npm run lint && npm run format:check"
   },
   "devDependencies": {

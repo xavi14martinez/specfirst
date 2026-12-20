@@ -1,4 +1,3 @@
-
 # Scope Management
 
 Detailed instructions for handling requirement changes, scope adjustments, and exceptions during software development.
