@@ -156,20 +156,18 @@ Do not create artificial phases or tasks merely to make a plan look comprehensiv
 
 ## 5. Obtain authorization
 
-Distinguish between discussing an approach and authorizing its implementation.
-
-Before proceeding, consider the task's risk and the user's instructions.
+Authorization must match the task's complexity, risk, and scope.
 
 - Conversational tasks require no implementation authorization.
 - Small, clearly requested changes can generally proceed directly.
-- Standard changes should have an agreed approach and appropriate authorization.
-- High-risk changes require explicit authorization before implementation.
+- Standard changes require approval of the proposed approach. A direct implementation request can constitute that approval when it clearly specifies the approach and scope.
+- High-risk changes require explicit authorization after the relevant risks and consequences have been explained.
 
-If the user requests implementation directly and the scope is sufficiently clear, that request can constitute authorization for the described work.
-
-Do not interpret approval of one change as permission to expand its scope.
+Do not interpret discussion, silence, or approval of one change as permission to expand the scope.
 
 External actions, destructive operations, deployments, and changes with significant consequences require appropriate explicit authorization.
+
+See `references/planning-and-approvals.md` for detailed authorization rules.
 
 ## 6. Implement incrementally
 

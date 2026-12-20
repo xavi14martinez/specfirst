@@ -37,7 +37,7 @@ Do not repeat the entire implementation plan in every progress report.
 
 ## 2. Phase completion reports
 
-After completing an authorized phase, report:
+After completing a meaningful implementation phase, report:
 
 ### Phase identification
 
@@ -64,7 +64,15 @@ After completing an authorized phase, report:
 - Dependencies or blockers.
 - Deviations from the approved plan.
 
-After reporting, update `plan.md` and wait for authorization before starting another phase, unless the user previously authorized multiple phases.
+After reporting, update `plan.md` when one exists.
+
+Continue with subsequent phases only when they remain covered by the existing authorization and no new material decision is required.
+
+Wait for further authorization when the next phase requires a new material decision, changes the approved scope, or introduces risks that were not covered by the existing approval.
+
+The user may explicitly authorize multiple phases in advance. In that case, continue within the authorized scope and report progress at meaningful milestones.
+
+Do not treat phase boundaries as automatic approval gates when the work is already authorized.
 
 ## 3. Plan document synchronization
 

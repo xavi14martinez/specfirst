@@ -314,17 +314,21 @@ The approach presented to the user must match the work that will actually be per
 
 ## 9. Obtain authorization
 
-Authorization requirements depend on the task's complexity and risk.
+Authorization requirements depend on the task's complexity and risk. The initial request may constitute authorization, but only when it satisfies the conditions below.
 
 ### Small changes
 
-A direct, clear user request can authorize a small and well-bounded implementation.
+A direct, clear user request to make a small, well-bounded change is sufficient authorization.
 
-Do not request redundant approval for every minor implementation detail.
+Do not request redundant approval for minor implementation details that do not materially affect the expected outcome.
 
 ### Standard changes
 
-Obtain explicit approval of the proposed implementation approach before beginning implementation.
+The user must approve the proposed implementation approach before implementation begins.
+
+A direct implementation request can constitute approval when it clearly specifies both the intended outcome and the implementation approach, leaving no material decision about scope or technical direction unresolved.
+
+If the request specifies only the desired outcome, present the proposed approach and obtain approval before implementation.
 
 The user must have the opportunity to:
 
@@ -334,9 +338,13 @@ The user must have the opportunity to:
 - Clarify requirements.
 - Adjust scope or priorities.
 
+Do not treat agreement with the problem statement as automatic approval of an implementation approach that has not been presented.
+
 ### High-risk changes
 
-Obtain explicit approval before implementation.
+Obtain explicit authorization after explaining the relevant risks, consequences, and proposed safeguards.
+
+A general request to implement a high-risk change is not sufficient by itself when the user has not yet been informed of its material implications.
 
 Clearly explain relevant security, operational, data-loss, compatibility and recovery implications.
 
@@ -347,11 +355,12 @@ Never perform destructive or externally consequential actions without the necess
 Do not interpret:
 
 - Silence as approval.
-- Discussion as implementation authorization.
+- Discussion or brainstorming as implementation authorization.
 - Approval of one change as permission for unrelated work.
 - Approval of an approach as permission to ignore its scope.
+- A request to achieve an outcome as approval of an undisclosed, materially consequential implementation decision.
 
-If requirements or material risks change, reassess authorization.
+If requirements, scope, or material risks change, reassess authorization before proceeding with the affected work.
 
 ## 10. Phase execution and authorization
 
