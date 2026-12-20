@@ -6,6 +6,10 @@ const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 
 const checks = [
   {
+    name: "Cursor plugin validation",
+    script: "validate-plugin.mjs",
+  },
+  {
     name: "Evaluation document validation",
     script: "validate-evals.mjs",
   },
@@ -49,5 +53,5 @@ for (const check of checks) {
 }
 
 if (!process.exitCode) {
-  console.log("\nAll SpecFirst evaluation checks passed.");
+  console.log("\nAll SpecFirst checks passed.");
 }

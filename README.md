@@ -68,9 +68,39 @@ The plan is an execution record, not just a checklist. It must reflect what was 
 
 ## Installation
 
-SpecFirst follows the [Agent Skills](https://github.com/anthropics/skills) directory structure.
+SpecFirst follows the [Agent Skills](https://github.com/anthropics/skills) directory structure and can be installed manually or through its Cursor plugin.
 
-To install it manually:
+### Cursor plugin
+
+SpecFirst includes a Cursor plugin manifest at `.cursor-plugin/plugin.json`.
+
+To install the plugin locally:
+
+1. Clone this repository.
+2. Make the repository available in Cursor's local plugin directory.
+3. Reload Cursor.
+4. Open **Customize → Plugins** and verify that SpecFirst appears.
+
+Example installation on macOS:
+
+```bash
+git clone https://github.com/xavi14martinez/specfirst.git
+cd specfirst
+
+mkdir -p ~/.cursor/plugins/local/specfirst
+
+rsync -a --exclude='.git' --exclude='node_modules' ./ ~/.cursor/plugins/local/specfirst/
+```
+
+Reload Cursor using **Developer: Reload Window** from the Command Palette.
+
+The plugin exposes the existing `skills/specfirst/SKILL.md` entry point. The Skill is not duplicated inside the plugin manifest or stored in a second location.
+
+This installation method is intended for local development and testing. It does not publish the plugin to the Cursor Marketplace.
+
+### Manual installation
+
+To install the Skill in another compatible AI coding agent:
 
 1. Clone or download this repository.
 2. Copy the `skills/specfirst/` directory into the Skills directory configured by your AI coding agent.
@@ -80,18 +110,6 @@ To install it manually:
 The destination directory depends on the agent and runtime being used. Consult its documentation for the appropriate Skills installation location.
 
 The Skill is designed for environments that support the Agent Skills format. Compatibility with individual agents and runtimes should be verified before deployment.
-
-### Repository installation
-
-```bash
-git clone https://github.com/xavi14martinez/specfirst.git
-```
-
-Copy the following directory into your agent's configured Skills location:
-
-```text
-skills/specfirst/
-```
 
 ## Usage
 
@@ -178,6 +196,8 @@ The methodology explicitly supports exceptions for tasks that do not require the
 
 ```text
 specfirst/
+├── .cursor-plugin/
+│   └── plugin.json
 ├── .github/
 │   └── workflows/
 │       └── validate.yml
@@ -197,6 +217,7 @@ specfirst/
 │           ├── EVALUATION.md
 │           ├── run-checks.mjs
 │           ├── validate-evals.mjs
+│           ├── validate-plugin.mjs
 │           ├── score-results.mjs
 │           ├── results/
 │           │   └── template.json
@@ -211,20 +232,21 @@ specfirst/
 ├── package.json
 ├── package-lock.json
 ├── .gitignore
-├── LICENSE
-└── README.md
+└── LICENSE
 ```
 
 ### Core components
 
 - **`SKILL.md`** — Defines the main workflow, principles, and instructions for AI coding agents.
 - **`references/`** — Provides detailed guidance for individual workflow stages through progressive disclosure.
+- **`.cursor-plugin/plugin.json`** — Defines the Cursor plugin metadata.
 - **`evals.json`** — Defines behavioral evaluation scenarios, expectations, and critical failures.
 - **`EVALUATION.md`** — Documents the experimental protocol, scoring methodology, and evidence requirements.
 - **`validate-evals.mjs`** — Validates the structure and consistency of the evaluation dataset.
+- **`validate-plugin.mjs`** — Validates the Cursor plugin manifest and the presence of the Skill entry point.
 - **`score-results.mjs`** — Validates and aggregates recorded behavioral evaluation results.
 - **`results/template.json`** — Provides a starting point for recording evaluation executions.
-- **`run-checks.mjs`** — Runs the evaluation validator and automated tests.
+- **`run-checks.mjs`** — Runs the plugin and evaluation validation checks and automated tests.
 - **`docs/methodology.md`** — Documents the methodology, design foundations, approval model, and intended behavior.
 
 ## Behavioral evaluations
@@ -283,7 +305,7 @@ The scorer validates the dataset and generates a comparison report containing sc
 
 ## Validation and quality checks
 
-SpecFirst includes automated checks for evaluation definitions, behavioral results, JavaScript quality, and formatting.
+SpecFirst includes automated checks for the Cursor plugin manifest, evaluation definitions, behavioral results, JavaScript quality, and formatting.
 
 ### Requirements
 
@@ -304,11 +326,12 @@ npm run check
 
 This executes:
 
-1. Evaluation dataset validation.
-2. Evaluation validator tests.
-3. Behavioral results scorer tests.
-4. ESLint.
-5. Prettier formatting verification.
+1. Cursor plugin manifest validation.
+2. Evaluation dataset validation.
+3. Evaluation validator tests.
+4. Behavioral results scorer tests.
+5. ESLint.
+6. Prettier formatting verification.
 
 Additional commands:
 

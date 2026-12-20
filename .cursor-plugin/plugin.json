@@ -1,0 +1,22 @@
+{
+  "name": "specfirst",
+  "displayName": "SpecFirst",
+  "version": "1.0.0",
+  "description": "Requirements-first engineering workflow for AI coding agents. Clarify requirements, plan changes, obtain approval, implement incrementally, and verify with evidence.",
+  "author": {
+    "name": "Xavi Martinez"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/xavi14martinez/specfirst",
+  "homepage": "https://github.com/xavi14martinez/specfirst",
+  "keywords": [
+    "software-engineering",
+    "requirements",
+    "planning",
+    "workflow",
+    "ai-agents",
+    "specification",
+    "verification"
+  ],
+  "category": "Developer Tools"
+}
