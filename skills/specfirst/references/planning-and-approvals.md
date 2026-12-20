@@ -1,6 +1,6 @@
 # Planning and Approvals
 
-Detailed instructions for creating persistent implementation plans, defining deliverable phases, and managing user authorization.
+Guidance for defining implementation approaches, creating persistent plans, and obtaining appropriate user authorization.
 
 ## Contents
 
@@ -8,12 +8,12 @@ Detailed instructions for creating persistent implementation plans, defining del
 - [2. Planning principles](#2-planning-principles)
 - [3. Analyze implementation impact](#3-analyze-implementation-impact)
 - [4. Define implementation phases](#4-define-implementation-phases)
-- [5. Determine the appropriate level of planning](#5-determine-the-appropriate-level-of-planning)
+- [5. Determine planning depth](#5-determine-planning-depth)
 - [6. Establish the testing strategy](#6-establish-the-testing-strategy)
 - [7. Create the plan.md document](#7-create-the-planmd-document)
-- [8. Present the complete plan](#8-present-the-complete-plan)
-- [9. Obtain explicit approval](#9-obtain-explicit-approval)
-- [10. Phase authorization](#10-phase-authorization)
+- [8. Present the implementation approach](#8-present-the-implementation-approach)
+- [9. Obtain authorization](#9-obtain-authorization)
+- [10. Phase execution and authorization](#10-phase-execution-and-authorization)
 - [11. Changes during implementation](#11-changes-during-implementation)
 - [12. Plan maintenance](#12-plan-maintenance)
 - [13. Planning completion criteria](#13-planning-completion-criteria)
@@ -22,70 +22,77 @@ Detailed instructions for creating persistent implementation plans, defining del
 
 ## 1. Planning prerequisites
 
-Do not create the definitive implementation plan until:
+For standard and high-risk tasks, complete the relevant requirements discovery before defining the implementation approach.
 
-- Requirements discovery is sufficiently complete.
-- The user has validated the requirements summary.
-- Scope and exclusions are understood.
-- Important technical decisions have been resolved.
-- Acceptance criteria are sufficiently clear.
-- Material risks and dependencies have been identified.
+Establish, as applicable:
+
+- Expected outcome and scope.
+- Relevant functional and non-functional requirements.
+- Technical constraints and dependencies.
+- Acceptance criteria.
+- Material risks and unresolved decisions.
+
+Do not create a definitive plan while important requirements remain unresolved.
 
 If new information reveals a significant ambiguity, return to requirements discovery.
 
-The implementation plan must be based on validated requirements, not assumptions.
+Small, clearly defined changes do not require a formal requirements specification.
 
 ## 2. Planning principles
 
-Every implementation plan should:
+An implementation approach should:
 
-- Be directly traceable to validated requirements.
-- Divide work into logical, manageable phases.
-- Produce meaningful and verifiable deliverables.
-- Identify dependencies and implementation risks.
-- Define acceptance criteria for each phase.
-- Include an appropriate verification strategy.
-- Avoid unnecessary work and speculative improvements.
-- Be proportional to the complexity and risk of the task.
+- Address the actual user requirements.
+- Be technically justified.
+- Preserve existing behavior unless a change is authorized.
+- Identify relevant dependencies and risks.
+- Define how the result will be verified.
+- Avoid speculative improvements.
+- Be proportional to complexity and risk.
 
-Prefer independently deliverable phases over arbitrary divisions based on file count or coding activity.
+Prefer the smallest maintainable solution that satisfies the requirements.
+
+Do not create artificial phases, unnecessary documentation, or excessive technical analysis.
 
 ## 3. Analyze implementation impact
 
-Before defining phases, inspect the validated requirements against the existing project.
+Inspect the relevant project areas before committing to an implementation approach.
 
-Identify:
+Identify, as applicable:
 
-- Components, modules, and services likely to be affected.
+- Components, modules and services affected.
 - Existing functionality that must remain compatible.
-- Architectural changes, if any.
-- Data model or API contract changes.
+- Architectural changes.
+- Data model and API contract implications.
 - Dependencies and external integrations.
 - Configuration and deployment implications.
-- Documentation that may need updating.
-- Testing requirements and available infrastructure.
+- Documentation that needs updating.
+- Available testing infrastructure.
 
-Distinguish confirmed impact from areas that may require further investigation during implementation.
+Distinguish confirmed impact from potential impact that requires further investigation.
 
-Do not claim that a file or component must change unless there is sufficient evidence.
+Do not claim that a file or component must change without sufficient evidence.
+
+Keep investigation focused on the requested outcome.
 
 ## 4. Define implementation phases
 
-Divide the work into phases that deliver coherent outcomes.
+Use implementation phases when they provide meaningful separation of work.
 
-Each phase should define:
+A phase should represent a coherent deliverable, not an arbitrary division based on file count or coding activity.
+
+When multiple phases are justified, define:
 
 ### Phase identification
 
-- Phase number and name.
-- Objective.
+- Name and objective.
 - Requirements addressed.
 
 ### Deliverables
 
 - Expected functionality or outcome.
-- Relevant areas or components.
-- Expected changes to existing behavior.
+- Relevant components.
+- Expected behavior changes.
 
 ### Dependencies
 
@@ -95,271 +102,344 @@ Each phase should define:
 
 ### Acceptance criteria
 
-- Observable conditions that demonstrate completion.
+- Observable conditions demonstrating completion.
 - Relevant functional and non-functional requirements.
-- Conditions that must remain true.
+- Existing behavior that must remain unchanged.
 
 ### Verification
 
 - Tests to create or update.
-- Existing checks to execute.
+- Relevant checks to execute.
 - Additional manual or integration verification when necessary.
-- Evidence required to consider the phase complete.
 
-Avoid phases that consist only of vague activities such as "improve code" or "make everything work".
+A simple task can have a single implementation step without formal phase management.
 
-Each phase should have a clear completion condition.
+Do not split work into multiple phases merely to make the plan look more structured.
 
-## 5. Determine the appropriate level of planning
+## 5. Determine planning depth
 
 Adapt planning detail to complexity and risk.
 
-### Simple tasks
+### Small tasks
 
-Use a concise plan with:
+Examples:
 
-- Objective.
-- Expected change.
-- Acceptance criteria.
-- Relevant verification.
+- Isolated bug fixes.
+- Small UI adjustments.
+- Simple validation changes.
+- Minor, well-defined refactoring.
 
-A single phase may be sufficient.
+Use a concise approach containing:
+
+- Intended change.
+- Relevant implementation details.
+- Focused verification.
+
+Do not create a persistent plan unless it provides meaningful value.
 
 ### Standard tasks
 
+Examples:
+
+- New features.
+- Changes affecting multiple components.
+- Non-trivial refactoring.
+- API or data contract changes.
+
 Include:
 
+- Objective and scope.
 - Affected areas.
-- Multiple logical phases where appropriate.
-- Dependencies.
-- Phase-specific acceptance criteria.
-- Relevant automated and manual tests.
+- Technical approach.
+- Relevant dependencies.
+- Acceptance criteria.
+- Verification strategy.
+- Implementation phases when useful.
 
-### Advanced tasks
+Create a persistent `plan.md` when the work benefits from a durable execution record.
+
+### High-risk tasks
+
+Examples:
+
+- Authentication and authorization changes.
+- Sensitive data handling.
+- Database migrations.
+- Architectural changes.
+- Security-sensitive modifications.
+- Destructive or operationally consequential changes.
 
 Include additional analysis where justified:
 
-- Architectural alternatives and trade-offs.
-- Data migrations and compatibility.
-- Security and operational risks.
+- Alternatives and technical trade-offs.
+- Security and reliability implications.
+- Compatibility and migration strategy.
 - Deployment and rollback considerations.
-- Cross-component dependencies.
+- Failure scenarios.
 - Comprehensive verification strategy.
 
-Do not introduce unnecessary planning overhead for simple changes.
+Create a persistent `plan.md` to document the approved approach and execution record.
+
+These categories are guidelines. Use engineering judgment rather than mechanically applying every item.
 
 ## 6. Establish the testing strategy
 
-Define how the work will be verified before implementation begins.
+Determine how the implementation will be verified.
 
 Consider:
 
 - Unit tests.
 - Integration tests.
 - API and contract tests.
-- Component or UI tests.
+- Component and UI tests.
 - End-to-end tests.
 - Regression tests.
 - Security checks.
 - Performance tests.
-- Static analysis, linting, and type checking.
-- Production build and deployment validation.
+- Static analysis and type checking.
+- Production builds and deployment validation.
 
-Select tests according to changed behavior, risk, and available infrastructure.
+Select checks according to:
 
-For each relevant test category, establish whether it is:
+- Changed behavior.
+- Complexity.
+- Risk.
+- Existing project tooling.
+- Available infrastructure.
+
+For relevant verification categories, determine whether they are:
 
 - Required.
 - Recommended.
-- Not applicable, with a reason.
+- Not applicable.
+
+Explain important omissions.
 
 Do not promise tests that the project cannot reasonably execute.
 
-Record the existing verification baseline when it is relevant and practical. This helps distinguish pre-existing failures from regressions introduced by the change.
+Record the existing verification baseline when it is relevant and practical.
 
-See `testing-and-verification.md` for detailed testing rules.
+See `testing-and-verification.md` for detailed verification guidance.
 
 ## 7. Create the plan.md document
 
-For software development tasks that involve modifying project files, create a persistent `plan.md` document in the active project's root directory.
+Create a persistent `plan.md` in the active project's root directory when the task is sufficiently meaningful to benefit from a durable implementation and verification record.
 
-Create it only after:
+Typical cases include:
 
-- Requirements have been discovered and validated.
-- Scope and exclusions are understood.
-- Relevant implementation impact has been investigated.
-- The proposed approach and verification strategy have been defined.
+- Standard or high-risk software changes.
+- Multi-phase implementations.
+- Architectural modifications.
+- Work involving significant dependencies or risks.
+- Tasks where implementation progress must remain traceable.
 
-The document must be the persistent representation of the implementation plan presented to the user.
+Do not create `plan.md` for:
+
+- Conceptual explanations.
+- Programming questions.
+- Read-only reviews or investigations.
+- Trivial changes.
+- Small isolated fixes where a persistent plan adds no meaningful value.
 
 ### Required contents
 
-Adapt the level of detail to the task, but include the following sections where applicable:
+Adapt the document to the task. Include relevant sections:
 
 1. **Objective:** expected outcome and problem being addressed.
 2. **Scope:** included work and explicit exclusions.
-3. **Technical approach:** proposed implementation and relevant architectural decisions.
-4. **Affected files and components:** verified or expected areas to change, distinguishing confirmed facts from estimates.
-5. **Implementation phases:** objectives, deliverables, dependencies and status.
-6. **Acceptance criteria:** observable conditions for successful completion.
-7. **Testing and verification:** tests, checks and manual verification required.
-8. **Risks and limitations:** relevant technical risks, dependencies and unresolved constraints.
-9. **Execution record:** actual progress, verification results, decisions and deviations.
+3. **Technical approach:** proposed implementation and important decisions.
+4. **Affected areas:** verified or expected files and components.
+5. **Implementation phases:** objectives, deliverables, dependencies and status, when applicable.
+6. **Acceptance criteria:** observable conditions for success.
+7. **Testing and verification:** relevant checks and manual verification.
+8. **Risks and limitations:** dependencies, uncertainties and relevant constraints.
+9. **Execution record:** actual progress, verification results and approved deviations.
 
-Do not invent affected files, test results or implementation details. Mark uncertain information clearly.
+Do not invent affected files, test results or implementation details.
+
+Clearly distinguish confirmed information from estimates and assumptions.
 
 ### Creation and approval sequence
 
-Follow this order:
+For tasks requiring explicit plan approval:
 
-1. Complete requirements discovery and obtain user validation.
-2. Inspect relevant implementation areas.
-3. Draft the complete plan.
-4. Present the plan to the user and obtain explicit approval.
-5. After approval, create `plan.md` in the project root.
-6. Verify that the document accurately reflects the approved plan.
-7. Begin implementation only after the approved plan has been saved.
+1. Complete requirements discovery.
+2. Investigate the relevant implementation areas.
+3. Define the technical approach.
+4. Draft the implementation plan.
+5. Present it to the user.
+6. Obtain explicit approval.
+7. Create or update `plan.md`.
+8. Verify that the document reflects the approved approach.
+9. Begin implementation.
 
-Creating or updating `plan.md` is an authorized planning activity only after the user approves its contents. It does not authorize implementation outside the approved scope.
+For small changes that do not require formal plan approval, do not introduce this sequence unnecessarily.
+
+Creating or updating `plan.md` does not authorize implementation beyond the approved scope.
 
 ### Existing plan.md
 
-Before creating the document, check whether a root-level `plan.md` already exists.
+Before creating a new plan, check whether a root-level `plan.md` already exists.
 
 If it exists:
 
 - Read and understand its contents.
 - Determine whether it belongs to the current task.
 - Never overwrite or discard existing planning information without authorization.
-- If it concerns another task, ask the user whether to replace it, update it or preserve it and use another clearly named plan document.
+- If it concerns another task, preserve it and agree on an appropriate alternative document name.
 
 Do not silently destroy previous work.
 
-### Tasks that do not require a plan.md
+## 8. Present the implementation approach
 
-Do not create `plan.md` for:
+Present enough information for the user to understand the intended work and its consequences.
 
-- Conceptual explanations or programming questions.
-- Read-only code reviews or investigations.
-- Tasks that do not involve modifying project files.
-- Trivial changes where a persistent plan would add no meaningful value.
-
-Use a concise plan for simple changes and a more detailed plan for complex work.
-
-## 8. Present the complete plan
-
-Before implementation, present the same plan that will be recorded in `plan.md`.
-
-The presentation should include:
+For standard and high-risk tasks, include:
 
 1. Objective and expected outcome.
 2. Scope and exclusions.
-3. Relevant technical approach.
-4. Implementation phases and deliverables.
-5. Dependencies and important decisions.
-6. Acceptance criteria for each phase.
-7. Testing and verification strategy.
-8. Known risks and limitations.
+3. Technical approach.
+4. Affected areas, where known.
+5. Implementation phases, when applicable.
+6. Important dependencies and decisions.
+7. Acceptance criteria.
+8. Verification strategy.
+9. Material risks and limitations.
 
-The plan should be detailed enough for the user to understand what will change and what completion means.
+For small changes, a concise explanation of the intended modification is sufficient.
 
-Avoid overwhelming the user with low-level implementation details that may change without affecting the agreed outcome.
+Avoid overwhelming the user with implementation details that do not affect the agreed outcome.
 
-## 9. Obtain explicit approval
+The approach presented to the user must match the work that will actually be performed.
 
-Implementation requires explicit user authorization.
+## 9. Obtain authorization
+
+Authorization requirements depend on the task's complexity and risk.
+
+### Small changes
+
+A direct, clear user request can authorize a small and well-bounded implementation.
+
+Do not request redundant approval for every minor implementation detail.
+
+### Standard changes
+
+Obtain explicit approval of the proposed implementation approach before beginning implementation.
 
 The user must have the opportunity to:
 
-- Approve the complete plan.
+- Approve the approach.
 - Request changes.
-- Reject the proposed approach.
+- Reject the proposed solution.
 - Clarify requirements.
-- Change priorities or scope.
+- Adjust scope or priorities.
 
-Do not interpret silence, ambiguous responses, or general interest as approval.
+### High-risk changes
 
-Approval must refer to an identifiable plan or phase.
+Obtain explicit approval before implementation.
 
-If the user requests changes that materially affect the requirements, return to discovery and update the plan before proceeding.
+Clearly explain relevant security, operational, data-loss, compatibility and recovery implications.
 
-## 10. Phase authorization
+Never perform destructive or externally consequential actions without the necessary authorization.
 
-The default execution model is one phase at a time.
+### Authorization boundaries
 
-After a phase is completed:
+Do not interpret:
 
-1. Update `plan.md` with the phase status and actual results.
-2. Report the deliverable.
-3. List relevant changes.
-4. Present verification results.
-5. Identify outstanding issues or deviations.
-6. Wait for authorization before starting the next phase.
+- Silence as approval.
+- Discussion as implementation authorization.
+- Approval of one change as permission for unrelated work.
+- Approval of an approach as permission to ignore its scope.
 
-The user may explicitly authorize multiple phases in advance. In that case, proceed only within the authorized scope and report progress at meaningful milestones.
+If requirements or material risks change, reassess authorization.
 
-Do not treat approval of the overall plan as unlimited authorization to make unrelated changes.
+## 10. Phase execution and authorization
+
+Use phase-by-phase execution when multiple phases provide meaningful control over delivery.
+
+For each completed phase:
+
+1. Verify its acceptance criteria.
+2. Update `plan.md` when one exists.
+3. Report the deliverable.
+4. Present relevant verification results.
+5. Identify outstanding issues and deviations.
+
+The default for standard and high-risk work is to report meaningful milestones and request further authorization when the next phase requires a new material decision.
+
+The user may explicitly authorize multiple phases in advance.
+
+When multiple phases are authorized:
+
+- Remain within the approved scope.
+- Continue without requesting redundant approval.
+- Report progress at meaningful milestones.
+- Stop if new information materially changes requirements, scope or risk.
+
+Do not introduce phase approvals for simple tasks that have no meaningful phase boundaries.
 
 ## 11. Changes during implementation
 
-If implementation reveals information that invalidates the plan:
+If implementation reveals information that invalidates the agreed approach:
 
-- Stop the affected work.
-- Explain what was discovered.
-- Describe the impact.
-- Reassess requirements, scope, risks, and dependencies.
-- Propose an updated plan when necessary.
-- Update `plan.md` only after the user approves material changes.
-- Obtain the required approval before continuing.
+- Investigate the discovery.
+- Determine its impact.
+- Stop affected work when continuing could introduce incorrect or unsafe changes.
+- Reassess requirements, scope, risks and dependencies.
+- Propose an updated approach when necessary.
+- Obtain additional approval for material changes.
 
 Minor implementation details may be resolved autonomously when they do not materially change the agreed outcome.
 
-See `scope-management.md` for change classification and approval rules.
+Unrelated approved work may continue when doing so is safe.
+
+See `scope-management.md` for detailed change classification and approval rules.
 
 ## 12. Plan maintenance
 
-Keep `plan.md` synchronized with the approved plan and actual implementation.
+When a persistent `plan.md` exists, keep it synchronized with the approved approach and actual implementation.
 
 During execution:
 
-- Mark phases as pending, in progress, completed or blocked.
-- Record meaningful implementation decisions.
-- Update affected deliverables and acceptance criteria when approved changes occur.
-- Record actual test commands and results.
-- Document blockers, limitations and deviations.
-- Distinguish planned work from completed work.
+- Mark meaningful work as pending, in progress, completed or blocked.
+- Record relevant implementation decisions.
+- Update affected areas when actual changes differ from initial expectations.
+- Record actual verification commands and results.
+- Document blockers, limitations and approved deviations.
 
-Never mark a phase complete without verifying its acceptance criteria.
+Never mark work complete without verifying its acceptance criteria.
 
-Do not silently rewrite the approved plan or conceal deviations.
+Do not silently rewrite the approved scope or conceal deviations.
 
 ### Final state
 
-When the task is complete, retain `plan.md` as a record of the work.
+When the task is complete, ensure the plan reflects:
 
-Ensure it contains:
-
-- Final status of each phase.
-- Actual deliverables and affected files.
+- Final status of each phase, when applicable.
+- Actual deliverables and affected areas.
 - Verification results.
 - Outstanding issues and limitations.
-- Approved deviations from the original plan.
+- Approved deviations.
 
-Do not delete the document automatically after completion.
+Retain the completed plan as a record of the work.
+
+Do not create or maintain a plan solely for administrative completeness.
 
 ## 13. Planning completion criteria
 
-Planning is complete when:
+For standard and high-risk tasks, planning is complete when applicable:
 
-- [ ] Requirements have been validated.
-- [ ] The proposed approach addresses the approved requirements.
-- [ ] Scope and exclusions are explicit.
-- [ ] Deliverable phases are defined.
+- [ ] Requirements are sufficiently understood.
+- [ ] The approach addresses the expected outcome.
+- [ ] Scope and exclusions are clear.
 - [ ] Dependencies and risks are identified.
-- [ ] Acceptance criteria are defined.
-- [ ] Verification strategy is established.
-- [ ] The complete plan has been presented to the user.
-- [ ] The user has explicitly approved the plan.
-- [ ] `plan.md` has been created or safely updated to reflect the approved plan.
+- [ ] Acceptance criteria are established.
+- [ ] Verification strategy is defined.
+- [ ] Implementation phases are meaningful, if required.
+- [ ] The approach has been presented to the user.
+- [ ] Required authorization has been obtained.
+- [ ] `plan.md` has been created or safely updated when appropriate.
 
-Implementation may begin only after these conditions are satisfied.
+For small tasks, a concise and authorized implementation approach is sufficient.
+
+Implementation must remain within the user's authorized scope.
