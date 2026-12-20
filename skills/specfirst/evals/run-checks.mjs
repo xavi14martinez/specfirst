@@ -10,6 +10,11 @@ const checks = [
     script: "validate-plugin.mjs",
   },
   {
+    name: "Cursor plugin validator tests",
+    script: path.join("test", "validate-plugin.test.mjs"),
+    args: ["--test"],
+  },
+  {
     name: "Evaluation document validation",
     script: "validate-evals.mjs",
   },
